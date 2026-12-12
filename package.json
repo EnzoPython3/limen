@@ -1,6 +1,6 @@
 {
   "name": "limen",
-  "version": "1.5.1",
+  "version": "1.5.2",
   "private": true,
   "description": "Chart trading toolbar for Trade Nation web charts (Chrome and Edge extension)",
   "license": "Apache-2.0",

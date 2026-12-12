@@ -6,6 +6,18 @@ Versions prior to 1.5.0 were developed privately before the public release.
 
 ## [Unreleased]
 
+## [1.5.2] - 2026-12-12
+
+### Changed
+
+- `DOCS_URL` in `extension/src/content.js` is `https://docs.limenhq.org`, so the in-chart Docs link opens that guide.
+- `site/` is the guide for `https://docs.limenhq.org`. The `noindex` tag is removed, and the canonical URL is `https://docs.limenhq.org/`. The main website is `https://limenhq.org`.
+- The trademark notice credits Enzo Snyman (https://enzosnyman.com) and Bennie Wel (The Desk, https://benniewel.org/). The Limen name and logo stay outside the Apache licence. Copyright stays "Copyright 2026 Enzo Snyman".
+
+### Fixed
+
+- The red LIVE badge stays visible on chart windows narrower than 1050 px. Other status labels still hide at that width.
+
 ## [1.5.1] - 2026-12-12
 
 ### Changed
@@ -151,6 +163,7 @@ Versions prior to 1.5.0 were developed privately before the public release.
 
 - First foundation: live Trade Nation quotes, market orders, and the safety guard. The working name at this commit was Northstar.
 
-[Unreleased]: https://github.com/EnzoPython3/limen/compare/v1.5.1...HEAD
+[Unreleased]: https://github.com/EnzoPython3/limen/compare/v1.5.2...HEAD
+[1.5.2]: https://github.com/EnzoPython3/limen/compare/v1.5.1...v1.5.2
 [1.5.1]: https://github.com/EnzoPython3/limen/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/EnzoPython3/limen/releases/tag/v1.5.0

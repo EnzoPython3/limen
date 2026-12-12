@@ -1,6 +1,6 @@
 # Limen
 
-Limen is a [Chrome](https://www.google.com/chrome/) and [Edge](https://www.microsoft.com/edge) extension (Manifest V3) that adds a trading toolbar to [Trade Nation](https://www.tradenation.com/) web charts. Version **1.5.1**.
+Limen is a [Chrome](https://www.google.com/chrome/) and [Edge](https://www.microsoft.com/edge) extension (Manifest V3) that adds a trading toolbar to [Trade Nation](https://www.tradenation.com/) web charts. Version **1.5.2**.
 
 You click Buy or Sell on the chart, drag stops and targets, and read profit and loss in **points**. It started as a personal tool and is being prepared for open-source release. Contributors are welcome [on request](#contributing). It is not a broker, not a signal service, and not financial advice.
 
@@ -37,13 +37,13 @@ What the toolbar does on a Trade Nation **demo** chart today:
 - History for today, yesterday, and 7 days, a calendar, and CSV export. Points first, money in small print.
 - Day levels (previous close, day high, day low), **off until you turn them on**.
 - Light and dark. **Float** and **Pin** switch the toolbar between a floating bar and the docked strip. Settings can copy or download a debug log with secrets removed. Keyboard shortcuts: Alt+B buy, Alt+S sell, Alt+C close all on this market, Alt+P trade box, Alt+G guide, Esc closes the top window.
-- An in-chart guide (Alt+G). The longer guide is `site/index.html`. See [Documentation status](#documentation-status).
+- An in-chart guide (Alt+G). The longer guide is <https://docs.limenhq.org> (`site/index.html`). See [Documentation status](#documentation-status).
 
 The in-chart guide (`extension/src/content.js`) and the longer user guide (`site/index.html`) describe the same toolbar.
 
 ## Supported brokers and platforms
 
-| Surface | Where it loads | What works in v1.5.1 |
+| Surface | Where it loads | What works in v1.5.2 |
 | --- | --- | --- |
 | Trade Nation practice / demo | `demochart.tradenation.com` (any host whose name matches `/demo/i`) | Trading is allowed, one click. The status label is hidden. This is the only mode the end-to-end run covered. |
 | Trade Nation live | `chart.tradenation.com`, `chart-cfd.tradenation.com` | The toolbar loads and can show prices and positions. A live chart sends on one click, the same as a demo chart, and the status says `LIVE`. Live orders are real money and Limen was tested on a practice account. The size cap, double-click guard, connection check and view-only check still apply. |
@@ -71,7 +71,7 @@ Either way, keep the folder where it is. The browser runs Limen from that path.
 
 ### Option A: from the release zip
 
-1. Get `site/limen-1.5.1.zip` from this repository. The docs page `site/index.html` also links to it.
+1. Get `site/limen-1.5.2.zip` from this repository. The docs page at <https://docs.limenhq.org> (`site/index.html`) also links to it.
 2. Unzip it. You get a folder called `extension`. Put it somewhere it can stay, for example your Documents folder.
 3. Load that folder as described below.
 
@@ -105,17 +105,17 @@ To pick up a new version: replace the folder contents (or `git pull` in a clone)
 
 ## Documentation status
 
-- The user guide is `site/index.html` in this repository. It is marked `noindex`, so search engines are asked to skip it.
-- A copy is hosted on Cloudflare Pages at <https://limen-docs-zg0.pages.dev>. It currently serves the older **v1.4.1** guide, not the v1.5.1 one, and it is also `noindex`.
-- The toolbar **Docs** button is hidden. `DOCS_URL` in `extension/src/content.js` is empty until a public docs URL is confirmed. Alt+G opens the short in-chart guide.
+- The user guide is published at <https://docs.limenhq.org>. The same page is `site/index.html` in this repository.
+- The main website is <https://limenhq.org>.
+- The toolbar **Docs** button opens <https://docs.limenhq.org>. `DOCS_URL` in `extension/src/content.js` is that address. Alt+G opens the short in-chart guide.
 - Other technical notes: [docs/broker-protocol.md](docs/broker-protocol.md), [docs/e2e-report.md](docs/e2e-report.md).
 
 ## Version control and releases
 
-- The version lives in two places and they must agree: `extension/manifest.json` and `package.json` (plus the root version fields in `package-lock.json`). Both say **1.5.1** today.
+- The version lives in two places and they must agree: `extension/manifest.json` and `package.json` (plus the root version fields in `package-lock.json`). Both say **1.5.2** today.
 - [CHANGELOG.md](CHANGELOG.md) follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [semantic versioning](https://semver.org/).
 - There are **no git tags and no GitHub releases yet.** The changelog dates come from commit dates.
-- The release zips in `site/` (for example `site/limen-1.5.1.zip`) are checked in. `.gitignore` ignores other zips.
+- The release zips in `site/` (for example `site/limen-1.5.2.zip`) are checked in. `.gitignore` ignores other zips.
 - Proposed release process:
   1. Bump the version in `extension/manifest.json`, `package.json`, and `package-lock.json`.
   2. Move the Unreleased changelog lines under a new version heading with its date.
@@ -227,7 +227,7 @@ Settings written before the 1 December 2026 rename are copied once onto the `lim
 
 `extension/src/config/donate.config.js` is the donate panel. It is **not set**: `enabled` is `false`, the recipient is empty, and there are no payment links, so the button stays hidden. Nothing in the extension collects card details.
 
-The public docs hostname is **not set**. The Docs button is hidden. The guide to read is `site/index.html`, and Alt+G opens the short guide inside the chart.
+The public docs hostname is <https://docs.limenhq.org>. The Docs button opens that guide. The same guide is `site/index.html`, and Alt+G opens the short guide inside the chart. The main website is <https://limenhq.org>.
 
 ## Known limitations
 
@@ -271,7 +271,7 @@ Copyright 2026 Enzo Snyman.
 
 Limen is licensed under the [Apache License, Version 2.0](LICENSE). See [NOTICE](NOTICE). Contributions are licensed the same way (inbound = outbound): see [CONTRIBUTING.md](CONTRIBUTING.md#licence).
 
-**The Limen name and the Limen logo are not covered by the licence.** They are trademarks of [Enzo Snyman](https://enzosnyman.com). The Apache License does not grant any right to use them. The candle mark in `extension/icons/` is that logo.
+**The Limen name and the Limen logo are not covered by the licence.** They are trademarks of [Enzo Snyman](https://enzosnyman.com) and Bennie Wel ([The Desk](https://benniewel.org/)). The Apache License does not grant any right to use them. The candle mark in `extension/icons/` is that logo.
 
 Third-party names, including Trade Nation, TradingView, ChartIQ, CNBC, Yahoo, and Made for Trading, are the property of their owners. Limen is not affiliated with, endorsed by, or sponsored by them (see [NOTICE](NOTICE)).
 
