@@ -271,7 +271,7 @@ Copyright 2026 Enzo Snyman.
 
 Limen is licensed under the [Apache License, Version 2.0](LICENSE). See [NOTICE](NOTICE). Contributions are licensed the same way (inbound = outbound): see [CONTRIBUTING.md](CONTRIBUTING.md#licence).
 
-**The Limen name and the Limen logo are not covered by the licence.** They are trademarks of Enzo Snyman. The Apache License does not grant any right to use them. The candle mark in `extension/icons/` is that logo.
+**The Limen name and the Limen logo are not covered by the licence.** They are trademarks of [Enzo Snyman](https://enzosnyman.com). The Apache License does not grant any right to use them. The candle mark in `extension/icons/` is that logo.
 
 Third-party names, including Trade Nation, TradingView, ChartIQ, CNBC, Yahoo, and Made for Trading, are the property of their owners. Limen is not affiliated with, endorsed by, or sponsored by them (see [NOTICE](NOTICE)).
 
