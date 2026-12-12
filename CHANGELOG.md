@@ -6,6 +6,20 @@ Versions prior to 1.5.0 were developed privately before the public release.
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-12
+
+### Changed
+
+- Live accounts trade by default. A live chart sends on one click, the same as a demo chart. Live orders are real money, and Limen was tested on a practice account.
+- The Settings switch is gone. The status label says `LIVE`, with the tooltip "Live account. Orders are real money.", on a connected live chart. It never disables a control.
+- The size cap, the double-click guard, and the connection and view-only checks still apply on live and demo charts.
+
+### Removed
+
+- The **Allow live account trading** switch and its warning.
+- The per-load gate (`src/gate.js`), which only stopped a forged config event turning live on.
+- The `allowLive` storage key. A saved value is ignored and dropped on the next save.
+
 ## [1.5.0] - 2026-12-11
 
 ### Added
@@ -137,5 +151,6 @@ Versions prior to 1.5.0 were developed privately before the public release.
 
 - First foundation: live Trade Nation quotes, market orders, and the safety guard. The working name at this commit was Northstar.
 
-[Unreleased]: https://github.com/EnzoPython3/limen/compare/v1.5.0...HEAD
+[Unreleased]: https://github.com/EnzoPython3/limen/compare/v1.5.1...HEAD
+[1.5.1]: https://github.com/EnzoPython3/limen/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/EnzoPython3/limen/releases/tag/v1.5.0

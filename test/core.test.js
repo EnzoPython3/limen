@@ -190,51 +190,48 @@ describe("guard", () => {
     expect(G.check(order, env, on).ok).toBe(true);
   });
 
-  it("blocks live accounts unless allowed", () => {
-    const live = { connected: true, isDemo: false };
-    expect(G.check(order, live, on).ok).toBe(false);
+  const live = { connected: true, isDemo: false };
+
+  it("passes a live chart with no allowLive set", () => {
+    expect(G.check(order, live, on).ok).toBe(true);
+  });
+
+  it("ignores a legacy allowLive key", () => {
+    expect(G.check(order, live, { ...on, allowLive: false }).ok).toBe(true);
     expect(G.check(order, live, { ...on, allowLive: true }).ok).toBe(true);
   });
 
-  it("refuses a live order while the switch is off", () => {
-    const live = { connected: true, isDemo: false };
-    const off = G.check(order, live, { ...on, allowLive: false });
-    expect(off.ok).toBe(false);
-    expect(off.reason).toMatch(/blocked/i);
-    expect(off.reason).toMatch(/settings/i);
+  it("normalise drops allowLive and acceptLive is gone", () => {
+    expect("allowLive" in G.normalise({ ...on, allowLive: true })).toBe(false);
+    expect("allowLive" in G.normalise()).toBe(false);
+    expect("allowLive" in G.DEFAULTS).toBe(false);
+    expect(G.acceptLive).toBeUndefined();
   });
 
-  it("sends a live order when the switch is on, with no confirm", () => {
-    const live = { connected: true, isDemo: false };
-    const sent = G.check(order, live, { ...on, allowLive: true });
-    expect(sent.ok).toBe(true);
-    expect(G.orderNeedsConfirm(live, { ...on, allowLive: true })).toBe(false);
-  });
-
-  it("ignores a forged live switch that does not carry the toolbar gate", () => {
-    expect(G.acceptLive("forged", "real-gate", true)).toBe(false);
-    expect(G.acceptLive("", "real-gate", true)).toBe(false);
-    expect(G.acceptLive("real-gate", "", true)).toBe(false);
-    expect(G.acceptLive("real-gate", "real-gate", true)).toBe(true);
-    expect(G.acceptLive("real-gate", "real-gate", false)).toBe(false);
-  });
-
-  it("blocks every order kind on a live chart while the switch is off", () => {
-    const live = { connected: true, isDemo: false };
-    for (const kind of ["open", "close", "order", "manage"]) {
-      const verdict = G.check({ kind, stake: 0.5, price: 100, key: "k" }, live, { ...on, allowLive: false });
-      expect(verdict.ok).toBe(false);
-      expect(verdict.reason).toMatch(/blocked/i);
+  it("applies the same checks to live and demo", () => {
+    for (const e of [live, env]) {
+      expect(G.check(order, e, on).ok).toBe(true);
+      expect(G.check({ ...order, stake: 2 }, e, on).ok).toBe(false);
+      expect(G.check({ ...order, stake: 0 }, e, on).ok).toBe(false);
+      expect(G.check(order, e, { maxStake: 1 }).ok).toBe(false);
+      expect(G.check({ ...order, price: NaN }, e, on).ok).toBe(false);
+      expect(G.check({ ...order, key: "" }, e, on).ok).toBe(false);
+      expect(G.orderNeedsConfirm(e, on)).toBe(false);
     }
+    expect(G.check(order, { connected: false, isDemo: false }, on).ok).toBe(false);
+    expect(G.check(order, { connected: false, isDemo: true }, on).ok).toBe(false);
   });
 
-  it("leaves a demo chart one-click, whether or not the live switch is on", () => {
-    expect(G.check(order, env, { ...on, allowLive: false }).ok).toBe(true);
-    expect(G.check(order, env, { ...on, allowLive: true }).ok).toBe(true);
+  it("does not need a price or key for a close on a live chart", () => {
+    expect(G.check({ kind: "close", stake: 0.5 }, live, on).ok).toBe(true);
+  });
+
+  it("leaves a demo chart one-click", () => {
+    expect(G.check(order, env, on).ok).toBe(true);
     expect(G.orderNeedsConfirm(env, on)).toBe(false);
     const startup = G.check(order, env, {});
     expect(startup.ok).toBe(false);
-    expect(startup.reason).toMatch(/demo/i);
+    expect(startup.reason).toMatch(/not ready/i);
     expect(startup.reason).not.toMatch(/turn it on/i);
   });
 

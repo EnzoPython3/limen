@@ -107,11 +107,11 @@
         <ol>
           <li>Open a chart. The toolbar shows the market, the sell and buy prices, and the spread between them.</li>
           <li>Set the size (per point), and the stop and target in points. Leave the stop and target at 0 for none. The size starts at this market's minimum once Trade Nation has answered. Limen will not offer a size below that.</li>
-          <li>Click Sell or Buy. The order goes straight away (one click) on a demo chart, and on a live chart after you turn live trading on in Settings.</li>
+          <li>Click Sell or Buy. The order goes straight away (one click) on a demo chart and on a live chart. Live orders are real money.</li>
           <li><b>Trail</b> next to the stop makes the stop a trailing stop: Trade Nation moves it behind the price at the stop distance, even with the browser closed.</li>
           <li>Manage trades in the Trade box: breakeven (BE), edit stop and target (✎), close half (½), reverse (⇄) and close (×). P/L is shown in points.</li>
           <li>Working orders: <b>New order</b> in the Trade box, then edit or delete them on the Orders tab.</li>
-          <li><b>Auto breakeven</b> (Settings): the stop moves to the entry price once a trade is the set number of points in profit. This needs the chart open. On a live account it runs only after Allow live account trading is on, the same as on a demo chart.</li>
+          <li><b>Auto breakeven</b> (Settings): the stop moves to the entry price once a trade is the set number of points in profit. This needs the chart open. It runs on live and demo accounts alike.</li>
           <li><b>History</b>: closed trades for today, yesterday and 7 days in points, a calendar, and a CSV file to download. Today asks for one day. Saved trades show straight away. Keep the Trade Nation platform tab that opened the chart open: History reads from it.</li>
           <li><b>On the chart</b>: drag the ⇕ tag of a stop (SL), target (TP) or order line to move it. The new price is sent when you let go. A trade with no stop or target shows <b>+ SL</b> and <b>+ TP</b> next to its entry: drag one to where you want it. <b>Lines</b> in the toolbar hides or shows them, and <b>Levels</b> hides or shows previous close, day high and day low.</li>
           <li><b>Orders with the mouse</b>: <b>Shift + click</b> the chart drops a buy order at that price, <b>Ctrl + click</b> (Cmd + click on a Mac) a sell order, with the toolbar's size, stop and target. <b>Alt + click</b> opens the order ticket at that price. Or type a price in <b>ENTRY ORDER</b> and press B or S.</li>
@@ -119,7 +119,7 @@
         </ol>
         <p class="ns-section-title">Safety</p>
         <ul>
-          <li><b>Live trading</b>: off until you turn on <b>Allow live account trading</b> in Settings. That switch asks once, and says live orders are real money and that Limen was tested on a practice account. After that, a live chart sends on one click, the same as a demo chart, including closes, chart clicks, and auto breakeven. While it is off, the status says <b>LIVE · BLOCKED</b> and nothing is sent. When a chart can trade, the status label is hidden.</li>
+          <li><b>Live trading</b>: live and demo charts both send on one click, including closes, chart clicks, and auto breakeven. Live orders are real money, and Limen was tested on a practice account. A live chart shows <b>LIVE</b> in the status. The size cap still applies. When a demo chart can trade, the status label is hidden.</li>
           <li><b>Size cap</b> (Settings): the largest size one order can have.</li>
           <li><b>One market per window</b>: the Trade box, Close all, Close winners, Close losers and History only touch the market on this chart. Tick <b>All markets</b> to see the others.</li>
           <li><b>Close all</b>, <b>Close winners</b>, <b>Close losers</b> and <b>Close every market</b> ask first.</li>
@@ -255,7 +255,6 @@
       <div class="ns-panel-body">
         <p class="ns-section-title">Trading</p>
         <div class="ns-settings-grid">
-          <div class="ns-setting-card"><strong>Allow live account trading</strong><small>Off by default. Live orders are real money. Limen was tested on a practice account. Turning this on asks once. After that, a live chart sends on one click, the same as a demo chart.</small><label class="ns-switch"><input type="checkbox" id="ns-allow-live"><span>Allow live</span></label></div>
           <div class="ns-setting-card"><strong>Size cap</strong><small>Largest size per order</small><input class="ns-input" id="ns-max-stake" value="1" inputmode="decimal"></div>
         </div>
         <p class="ns-section-title">Trade management</p>
@@ -351,15 +350,14 @@
   let nextId = 1;
   const pending = new Map();
   let state = null;
-  // Trading is one-click. Live stays off until Settings saves an explicit yes.
-  let config = { armed: true, allowLive: false, maxStake: 1, confirm: false, showLines: true, dayLevels: false, autoBe: 0, countdown: true };
+  // Trading is one-click on live and demo charts. There is no live switch.
+  let config = { armed: true, maxStake: 1, confirm: false, showLines: true, dayLevels: false, autoBe: 0, countdown: true };
   // size, sl, tp: the last values typed, used for a market seen for the first
   // time. byMarket: each market's own size, stop and target (2 December 2026).
   let prefs = { compact: false, trail: false, size: "0.5", sl: "0", tp: "0", allMarkets: false, byMarket: {} };
 
   function toPage(msg) {
-    const gated = Object.assign({}, msg, { gate: globalThis.__limenGateToken || "" });
-    document.dispatchEvent(new CustomEvent(TO_PAGE, { detail: JSON.stringify(gated) }));
+    document.dispatchEvent(new CustomEvent(TO_PAGE, { detail: JSON.stringify(msg) }));
   }
 
   function act(action, payload) {
@@ -403,7 +401,6 @@
       type: "config",
       config: {
         armed: true,
-        allowLive: config.allowLive === true,
         maxStake: config.maxStake,
         showLines: config.showLines !== false,
         dayLevels: config.dayLevels === true,
@@ -419,7 +416,6 @@
     $("#ns-light-on").checked = light;
     $("#ns-theme-toggle").textContent = light ? "☾" : "☀";
     $("#ns-theme-toggle").title = light ? "Switch to dark" : "Switch to light";
-    $("#ns-allow-live").checked = config.allowLive === true;
     $("#ns-day-levels").checked = config.dayLevels === true;
     $("#ns-close-source").value = config.closeSource === "chart" ? "chart" : "official";
     askOfficialClose();
@@ -502,24 +498,20 @@
     renderMarketCard(s);
     showMarketMin(s);
 
-    // The status label is only for a chart that cannot trade. A demo chart,
-    // and a live chart with the switch on, leave the slot empty so it takes no space.
+    // The status label names a chart that cannot trade (view only, no broker)
+    // or warns that the account is live. LIVE never disables a control.
     const blocked = !s.connected
       ? (s.broker === "m4t" ? "M4T · VIEW ONLY" : "NO BROKER")
       : s.broker === "m4t"
         ? "M4T · VIEW ONLY"
-        : !s.isDemo && config.allowLive !== true
-          ? "LIVE · BLOCKED"
-          : "";
-    const statusTip = blocked === "LIVE · BLOCKED"
-      ? "Live accounts are blocked. Allow live account trading is off in Settings."
-      : blocked
-        ? viewOnlyReason(s)
         : "";
-    $("#ns-status-text").textContent = blocked;
+    const live = !blocked && !s.isDemo;
+    const label = blocked || (live ? "LIVE" : "");
+    const statusTip = blocked ? viewOnlyReason(s) : live ? "Live account. Orders are real money." : "";
+    $("#ns-status-text").textContent = label;
     setTitle($("#ns-status-text"), statusTip);
-    $("#ns-status").classList.toggle("ns-hidden", !blocked);
-    root.classList.toggle("ns-live", blocked === "LIVE · BLOCKED");
+    $("#ns-status").classList.toggle("ns-hidden", !label);
+    root.classList.toggle("ns-live", live);
     root.classList.toggle("ns-armed", !blocked && !!s.connected && !!s.isDemo);
 
     $("#ns-q-bid").textContent = s.quote ? fmt(s.quote.bid, d) : "—";
@@ -1049,7 +1041,6 @@
   async function saveConfig() {
     config = {
       armed: true,
-      allowLive: $("#ns-allow-live").checked === true,
       confirm: false,
       maxStake: Number($("#ns-max-stake").value) || 1,
       showLines: config.showLines !== false,
@@ -1089,17 +1080,6 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 5000);
     message("Debug log downloaded");
   });
-  $("#ns-allow-live").addEventListener("change", (e) => {
-    if (e.target.checked) {
-      const ok = window.confirm("Allow live account trading?\n\nOrders on a live account are real money. Limen was tested on a practice account, not on a live one. After you allow this, a live chart sends on one click, the same as a demo chart: market orders, entry orders, chart clicks, closes, stops, and auto breakeven. There is no extra question on each order.\n\nCancel leaves live trading off.");
-      if (!ok) {
-        e.target.checked = false;
-        return;
-      }
-    }
-    saveConfig();
-  });
-
   // ---- History, calendar and CSV --------------------------------------------------
 
   // market: the market name to show, "" for all. Starts on the chart's market.
@@ -1731,9 +1711,8 @@
       applyToolbar();
     }
     config = Object.assign(config, saved[CONFIG_KEY] || {}, { armed: true, confirm: false });
-    config.allowLive = config.allowLive === true;
+    delete config.allowLive; // legacy v1.5.0 key, dropped on the next save
     $("#ns-max-stake").value = config.maxStake;
-    $("#ns-allow-live").checked = config.allowLive;
     $("#ns-day-levels").checked = config.dayLevels === true;
     $("#ns-close-source").value = config.closeSource === "chart" ? "chart" : "official";
     $("#ns-countdown-on").checked = config.countdown !== false;

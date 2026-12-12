@@ -2,8 +2,8 @@
   "manifest_version": 3,
   "name": "Limen Trading Tools",
   "short_name": "Limen",
-  "version": "1.5.0",
-  "description": "Chart trading toolbar for Trade Nation. Live trading stays off until you allow it in Settings. Made4Trading stays view only.",
+  "version": "1.5.1",
+  "description": "Chart trading toolbar for Trade Nation. Works on live and practice accounts. Made4Trading stays view only.",
   "permissions": [
     "storage"
   ],
@@ -22,18 +22,6 @@
     "service_worker": "src/background.js"
   },
   "content_scripts": [
-    {
-      "matches": [
-        "https://chart.tradenation.com/*",
-        "https://chart-cfd.tradenation.com/*",
-        "https://demochart.tradenation.com/*",
-        "https://made4trading.com/platform/charts/*",
-        "https://*.made4trading.com/platform/charts/*"
-      ],
-      "js": ["src/gate.js"],
-      "run_at": "document_start",
-      "all_frames": true
-    },
     {
       "matches": [
         "https://chart.tradenation.com/*",

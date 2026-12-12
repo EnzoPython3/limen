@@ -10,7 +10,7 @@ Contributors are welcome, on request. This keeps review manageable for one maint
 
 1. **Open an issue** that describes the change you want to make and why. Use the bug or feature template.
 2. Or **ask for collaborator access** in an issue. The maintainer grants write access case by case.
-3. **Wait for a go-ahead before a large pull request.** A change that touches order sending, the guard, or live trading needs an explicit yes first.
+3. **Wait for a go-ahead before a large pull request.** A change that touches order sending or the guard needs an explicit yes first.
 4. Small fixes (a typo, a docs correction, an obvious bug) can go straight to a pull request.
 5. **Outside contributors work from a fork** and open a pull request against `main`. Collaborators with write access still use a branch and a pull request.
 
@@ -81,7 +81,7 @@ The page scripts (`extension/src/page/`) and the toolbar (`extension/src/content
 
 ## Testing against a demo account
 
-Use a Trade Nation **practice** account. On the known live hosts the status shows `LIVE · BLOCKED` and the guard refuses the order until **Allow live account trading** is on. That block follows the hostname (`/demo/i`), not the broker account, so do not treat it as a guarantee. The safe habit is to never load Limen against an account you cannot afford to click.
+Use a Trade Nation **practice** account. Live accounts trade by default and the status says `LIVE` there, so a live chart sends real orders on one click. The demo and live split follows the hostname (`/demo/i`), not the broker account, so do not treat it as a guarantee. The safe habit is to never load Limen against an account you cannot afford to click.
 
 1. Sign in on Trade Nation, open **Practice accounts**, and launch the platform. The chart iframe is on `demochart.tradenation.com`. Reloading that iframe can show "Chart session expired"; open the chart again from the platform tab.
 2. Load the unpacked extension, then reload the chart. On a practice chart the status label is hidden, and Buy and Sell send.
@@ -119,7 +119,7 @@ The script stops immediately when `location.hostname` does not contain `demo`. I
 - [ ] No secrets, account ids, recordings, or third-party personal notes
 - [ ] Docs still match the code if you changed a default, a host, or a shortcut
 
-Product questions that are still open (live accounts, a real Made for Trading connection, day-level defaults) are listed in the README roadmap. A pull request that flips live trading on needs an explicit decision from the maintainer first.
+Product questions that are still open (live accounts, a real Made for Trading connection, day-level defaults) are listed in the README roadmap. Live trading is on by default since v1.5.1, so a pull request that adds a live block or a per-order question needs an explicit decision from the maintainer first.
 
 ## Licence
 

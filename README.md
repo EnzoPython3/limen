@@ -1,6 +1,6 @@
 # Limen
 
-Limen is a [Chrome](https://www.google.com/chrome/) and [Edge](https://www.microsoft.com/edge) extension (Manifest V3) that adds a trading toolbar to [Trade Nation](https://www.tradenation.com/) web charts. Version **1.5.0**.
+Limen is a [Chrome](https://www.google.com/chrome/) and [Edge](https://www.microsoft.com/edge) extension (Manifest V3) that adds a trading toolbar to [Trade Nation](https://www.tradenation.com/) web charts. Version **1.5.1**.
 
 You click Buy or Sell on the chart, drag stops and targets, and read profit and loss in **points**. It started as a personal tool and is being prepared for open-source release. Contributors are welcome [on request](#contributing). It is not a broker, not a signal service, and not financial advice.
 
@@ -43,10 +43,10 @@ The in-chart guide (`extension/src/content.js`) and the longer user guide (`site
 
 ## Supported brokers and platforms
 
-| Surface | Where it loads | What works in v1.5.0 |
+| Surface | Where it loads | What works in v1.5.1 |
 | --- | --- | --- |
 | Trade Nation practice / demo | `demochart.tradenation.com` (any host whose name matches `/demo/i`) | Trading is allowed, one click. The status label is hidden. This is the only mode the end-to-end run covered. |
-| Trade Nation live | `chart.tradenation.com`, `chart-cfd.tradenation.com` | The toolbar loads and can show prices and positions. With **Allow live account trading** off, the status says `LIVE · BLOCKED` and the guard sends nothing. Turning the switch on asks once (real money, tested on a practice account). After that, a live chart sends on one click, the same as a demo chart, and the status label is hidden. |
+| Trade Nation live | `chart.tradenation.com`, `chart-cfd.tradenation.com` | The toolbar loads and can show prices and positions. A live chart sends on one click, the same as a demo chart, and the status says `LIVE`. Live orders are real money and Limen was tested on a practice account. The size cap, double-click guard, connection check and view-only check still apply. |
 | Made for Trading | `made4trading.com` and `*.made4trading.com` under `/platform/charts/` | **View only.** The page has no `TradingPlatform.WSUTS`, which is the object every order goes through. Status: `VIEW ONLY`, with a sentence on the toolbar. Bid, ask, and spread stay blank because quotes are read from Trade Nation's page objects. Buy, Sell, chart clicks, and the other order buttons are switched off. A comma decimal in the size box (`0,5`) is read as 0.5. An empty box or zero is not sent. |
 | Trade Nation platform tab | `practice.tradenation.com`, `platform.tradenation.com` | No toolbar. A read-only bridge answers history and activity to a chart tab that opened it. |
 
@@ -61,7 +61,7 @@ Other limits that are in the code today:
 - **History.** Today asks for 1 day, Yesterday for 2, and 7 days for 7. Saved trades and the first history page show before the activity log returns. History and activity are still paged, and capped at 50 and 60 pages. Older rows past those caps are dropped. Either of the broker's two lists can lag by minutes.
 - **Day levels.** Off by default. Official previous close is fetched for markets mapped in `extension/src/core/levels.js` (Germany 40, UK 100, Wall Street 30, US 500, US Tech 100, South Africa 40, gold, silver, US crude). An unmapped name falls back to Trade Nation's own day. If the official number is rejected by the scale check, the previous-close line is hidden and the Levels button warns, rather than swapping in a different figure.
 - **Chart session.** Reloading the chart URL can expire it. Open the chart again from the platform.
-- **Startup.** Trading on a demo chart is on as soon as the page script has the config (`armed` is forced true). For a moment at startup the guard's own default is armed off, so a very early click can say demo trading is not ready yet. It does not offer a switch. Live stays blocked. The guide, Settings, and manifest say the same thing.
+- **Startup.** Trading on a demo chart is on as soon as the page script has the config (`armed` is forced true). For a moment at startup the guard's own default is armed off, so a very early click can say trading is not ready yet. It does not offer a switch. The guide, Settings, and manifest say the same thing.
 
 ## Install
 
@@ -71,7 +71,7 @@ Either way, keep the folder where it is. The browser runs Limen from that path.
 
 ### Option A: from the release zip
 
-1. Get `site/limen-1.5.0.zip` from this repository. The docs page `site/index.html` also links to it.
+1. Get `site/limen-1.5.1.zip` from this repository. The docs page `site/index.html` also links to it.
 2. Unzip it. You get a folder called `extension`. Put it somewhere it can stay, for example your Documents folder.
 3. Load that folder as described below.
 
@@ -101,21 +101,21 @@ To pick up a new version: replace the folder contents (or `git pull` in a clone)
 4. Click Buy or Sell. On a chart that can trade, the order goes out on one click. Drag the stop and target lines to change them.
 5. Close everything before you leave the chart. **Close all** asks first.
 
-**Safety.** Live trading is opt-in. On the known live hosts the status says `LIVE · BLOCKED` and nothing is sent until you turn on **Allow live account trading** in Settings and confirm the warning. Start on a practice account and stay there until you trust what you see. Limen was tested on a practice account, not a live one. The demo and live split is a hostname check, so read [Supported brokers and platforms](#supported-brokers-and-platforms) first.
+**Safety.** Live trading is on by default. There is no switch: a live chart sends on one click and the status says `LIVE`. Live orders are real money. Start on a practice account and stay there until you trust what you see. Limen was tested on a practice account, not a live one. The demo and live split is a hostname check, so read [Supported brokers and platforms](#supported-brokers-and-platforms) first.
 
 ## Documentation status
 
 - The user guide is `site/index.html` in this repository. It is marked `noindex`, so search engines are asked to skip it.
-- A copy is hosted on Cloudflare Pages at <https://limen-docs-zg0.pages.dev>. It currently serves the older **v1.4.1** guide, not the v1.5.0 one, and it is also `noindex`.
+- A copy is hosted on Cloudflare Pages at <https://limen-docs-zg0.pages.dev>. It currently serves the older **v1.4.1** guide, not the v1.5.1 one, and it is also `noindex`.
 - The toolbar **Docs** button is hidden. `DOCS_URL` in `extension/src/content.js` is empty until a public docs URL is confirmed. Alt+G opens the short in-chart guide.
 - Other technical notes: [docs/broker-protocol.md](docs/broker-protocol.md), [docs/e2e-report.md](docs/e2e-report.md).
 
 ## Version control and releases
 
-- The version lives in two places and they must agree: `extension/manifest.json` and `package.json` (plus the root version fields in `package-lock.json`). Both say **1.5.0** today.
+- The version lives in two places and they must agree: `extension/manifest.json` and `package.json` (plus the root version fields in `package-lock.json`). Both say **1.5.1** today.
 - [CHANGELOG.md](CHANGELOG.md) follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [semantic versioning](https://semver.org/).
 - There are **no git tags and no GitHub releases yet.** The changelog dates come from commit dates.
-- The release zips in `site/` (for example `site/limen-1.5.0.zip`) are checked in. `.gitignore` ignores other zips.
+- The release zips in `site/` (for example `site/limen-1.5.1.zip`) are checked in. `.gitignore` ignores other zips.
 - Proposed release process:
   1. Bump the version in `extension/manifest.json`, `package.json`, and `package-lock.json`.
   2. Move the Unreleased changelog lines under a new version heading with its date.
@@ -213,7 +213,7 @@ Settings are stored in `chrome.storage.local` under these keys:
 
 | Key | Contents |
 | --- | --- |
-| `limen_config` | Size cap, day levels, close source, auto breakeven, countdown, line visibility, the live-trading switch |
+| `limen_config` | Size cap, day levels, close source, auto breakeven, countdown, line visibility |
 | `limen_prefs` | Per-market size, stop, target, trail |
 | `limen_log` | Last 200 order attempts, broker replies, and timings |
 | `limen_debug`, `limen_debug_worker` | Debug log rows from the toolbar and the service worker (up to 2000 each), secrets removed |
@@ -221,7 +221,7 @@ Settings are stored in `chrome.storage.local` under these keys:
 | `limen_windows` | Panel positions |
 | `limen_toolbar` | Docked or floating toolbar position |
 
-On load, `armed` is forced true and `confirm` is forced false, so one-click stays on. `allowLive` is saved: it is off until you turn on **Allow live account trading** and confirm the warning. The guard module's own default for `armed` is false until the toolbar pushes config, which is the brief startup window.
+On load, `armed` is forced true and `confirm` is forced false, so one-click stays on. There is no live switch: a saved `allowLive` key from v1.5.0 is ignored and dropped on the next save. The guard module's own default for `armed` is false until the toolbar pushes config, which is the brief startup window.
 
 Settings written before the 1 December 2026 rename are copied once onto the `limen_` keys.
 
@@ -233,7 +233,7 @@ The public docs hostname is **not set**. The Docs button is hidden. The guide to
 
 Checked against the v1.5.0 tree, alongside the gap notes in the maintainer's review:
 
-- Live trading is off until Settings. The hostname test is still the whole demo/live split: a host whose name contains "demo" is treated as demo.
+- Live trading is on by default, with no switch. The hostname test is still the whole demo/live split: a host whose name contains "demo" is treated as demo.
 - Made for Trading does not trade and does not show quotes. Order buttons are off, and the toolbar says view only. `parseQuoteFrame` in `core/protocol.js` is unit-tested and nothing in the page script calls it. There is no account-permission flag: a chart is view only when the trade API is missing, or the host is Made for Trading.
 - Day levels default to off, so a new install shows no previous close until Settings (or the Levels button) is used.
 - Close half is only the ½ button. There is no typed partial size. When half is below the broker minimum, Limen explains and asks before closing the whole position, or the closest size that still leaves a legal remainder.
@@ -241,7 +241,7 @@ Checked against the v1.5.0 tree, alongside the gap notes in the maintainer's rev
 - `stakeFromRisk` (size from a balance and a risk percent) is implemented and never called. There is no daily loss limit and no cap on total open size, only on one order.
 - History asks for the days the open tab needs (Today 1, Yesterday 2, 7 days 7). Saved trades and the first page show before the activity log returns. Pages are still capped, and older rows past those caps are dropped. The first page is sequential; the rest run together, each with a 15 second timeout and a second try through the platform tab.
 - The network recorder in Settings is hidden. It is a developer trace of WebSocket and fetch with secrets stripped. It is not a screen recorder.
-- The behaviour that landed after the written v1.0 e2e report (Shift/Ctrl click, +SL/+TP, the breakeven toast, the official close, and the opt-in live switch) is in the code and in `scripts/e2e-tn.js`, and is not in `docs/e2e-report.md`.
+- The behaviour that landed after the written v1.0 e2e report (Shift/Ctrl click, +SL/+TP, the breakeven toast, the official close, and the live switch, which v1.5.1 removed) is in the code and in `scripts/e2e-tn.js`, and is not in `docs/e2e-report.md`.
 
 ## Roadmap
 
@@ -249,7 +249,7 @@ This is a proposed list, drawn from a read-only review of v1.4.1 and re-checked 
 
 1. **Made for Trading stays view only.** The toolbar says so and disables order controls when there is no order connection. A real adapter is not in this change. It would need the distribution WebSocket for quotes, the REST calls sketched in `docs/broker-protocol.md`, a session key, position endpoints that are not documented yet, and a demo/live rule. The REST sketch is unverified.
 2. **Minimum size and close half.** The size label shows Trade Nation's `WebMinStake` and a new market defaults to it. Close half asks to close the whole position when half is below that minimum and the remainder of a smaller close would also be below it. A custom partial percent is still not there. A comma decimal in the size box is already accepted, and an empty box or zero is not sent.
-3. **Live trading is an opt-in.** Settings has **Allow live account trading**, off until you confirm the warning. `isDemo` is still the chart hostname (`/demo/i` in `extension/src/page/tn.js`), not the broker account. A chart with no order connection still says view only and keeps the order buttons off.
+3. **Live trading is on by default.** v1.5.1 removed the Settings switch. A live chart sends on one click and the status says `LIVE`. `isDemo` is still the chart hostname (`/demo/i` in `extension/src/page/tn.js`), not the broker account. A chart with no order connection still says view only and keeps the order buttons off.
 4. **History is faster to first paint.** Today asks for one day, the cache and the first page draw before the activity log returns, and startup no longer prefetches 7 days. A recorded run of `scripts/e2e-tn.js` after v1.0 is still not in `docs/e2e-report.md`. Rows past 50 history pages or 60 activity pages are still dropped.
 5. **Risk tools.** A daily loss limit, wiring up `stakeFromRisk`, and a cap on total size. Then a custom partial-close size, and richer history stats (average win and loss, expectancy). Whether the page exposes an account balance is not settled in the code: nothing reads one today.
 
