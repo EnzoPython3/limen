@@ -43,13 +43,12 @@ Limen runs locally in your browser. There is no Limen backend server.
 
 ## Live trading
 
-- Live trading is **off by default**. `allowLive` is `false` until Settings saves an explicit yes. Turning the switch on asks once and warns that live orders are real money and that Limen was tested on a practice account.
-- With the switch off, the guard refuses any order on a chart that is not classed as demo, and the status says `LIVE · BLOCKED`. With the switch on, a live chart sends on one click, the same as a demo chart. There is no per-order question.
-- A script on the chart page cannot turn the switch on by forging the toolbar's config event. The page accepts it only with a per-load gate value that the extension installs.
-- The guard also refuses a size above the cap (default 1 per order), a missing price or quote key, and an order sent before the page connection is ready.
+- Live trading is **on by default**. There is no Settings switch to turn it on. Live orders are real money, and Limen was tested on a practice account, not a live one.
+- A live chart sends on one click, the same as a demo chart, and the status says `LIVE`. There is no per-order question. A legacy `allowLive` key saved by v1.5.0 is ignored.
+- On live and demo charts alike, the guard still refuses a size above the cap (default 1 per order), a missing price or quote key, and an order sent before the page connection is ready.
 
 ## What this policy does not cover
 
-A chart is treated as demo when its hostname matches `/demo/i` (`extension/src/page/tn.js`). That is not a look at the broker account. A live account opened on a host whose name contains "demo" is classified as a demo, and orders are allowed. A practice account on a live host is blocked until the switch is on. Made for Trading has no trading connection.
+A chart is treated as demo when its hostname matches `/demo/i` (`extension/src/page/tn.js`). That is not a look at the broker account. A live account opened on a host whose name contains "demo" is classified as a demo, and orders are allowed. A practice account on a live host is not blocked either. Made for Trading has no trading connection.
 
 **Trading is at your own risk.** Losses from trades you chose to place, and outages at the broker, CNBC, or Yahoo, are outside this policy. See [Supported brokers and platforms](README.md#supported-brokers-and-platforms) and the [disclaimer](README.md#disclaimer) in the README.

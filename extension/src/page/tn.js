@@ -23,8 +23,6 @@
   const TO_UI = "limen:to-ui";
   const isDemo = /demo/i.test(location.hostname);
   const O = globalThis.Limen.orders;
-  const liveGate = typeof window.__limenGate === "string" ? window.__limenGate : "";
-  try { delete window.__limenGate; } catch (_) {}
   const broker = /made4trading\.com$/i.test(location.hostname) ? "m4t" : "tn";
   let config = G.normalise();
 
@@ -482,7 +480,7 @@
     const order = { kind: "open", stake: size, price, key: q.EncryptedMessage };
     const verdict = G.check(order, env(), config);
     if (!verdict.ok) {
-      dbg("guard", { blocked: true, isDemo, allowLive: config.allowLive === true, reason: verdict.reason });
+      dbg("guard", { blocked: true, isDemo, reason: verdict.reason });
       throw new Error(verdict.reason);
     }
     const d = await marketDetails(m.marketId);
@@ -821,7 +819,7 @@
     if (!(rounded > 0)) throw new Error("Type a price in ENTRY ORDER first.");
     const verdict = G.check({ kind: "order", stake: size }, env(), config);
     if (!verdict.ok) {
-      dbg("guard", { blocked: true, isDemo, allowLive: config.allowLive === true, reason: verdict.reason });
+      dbg("guard", { blocked: true, isDemo, reason: verdict.reason });
       throw new Error(verdict.reason);
     }
     const d = await marketDetails(m.marketId);
@@ -949,10 +947,8 @@
       return;
     }
     if (msg.type === "config") {
-      const next = G.normalise(msg.config);
-      next.allowLive = G.acceptLive(msg.gate, liveGate, msg.config && msg.config.allowLive);
-      config = next;
-      dbg("config", { allowLive: config.allowLive === true, trusted: !!(msg.gate && liveGate && msg.gate === liveGate) });
+      config = G.normalise(msg.config);
+      dbg("config", { armed: config.armed, maxStake: config.maxStake });
       last = "";
       return;
     }
@@ -967,7 +963,7 @@
     const trading = msg.action !== "history" && msg.action !== "activity";
     let held = false;
     if (trading) {
-      dbg("request", { action: msg.action, isDemo, allowLive: config.allowLive === true });
+      dbg("request", { action: msg.action, isDemo });
       if (!flight.claim(key, Date.now())) {
         dbg("guard", { blocked: true, reason: "ignored-repeat", action: msg.action, key });
         send({ type: "result", id: msg.id, ok: false, error: "Already sending that. The second click was ignored." });
@@ -978,7 +974,7 @@
     try {
       if (trading && S.viewOnly({ connected: page.connected(), broker })) {
         const error = S.viewOnlyCopy({ broker }).reason;
-        dbg("guard", { blocked: true, reason: error, isDemo, allowLive: config.allowLive === true });
+        dbg("guard", { blocked: true, reason: error, isDemo });
         send({ type: "result", id: msg.id, ok: false, error });
         return;
       }
