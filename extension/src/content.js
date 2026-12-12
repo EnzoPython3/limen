@@ -8,9 +8,8 @@
   const TO_PAGE = "limen:to-page";
   const TO_UI = "limen:to-ui";
   const VERSION = chrome.runtime.getManifest().version;
-  // Public docs hostname is not set. Alt+G still opens the in-chart guide.
-  // The longer guide in the repository is site/index.html.
-  const DOCS_URL = "";
+  // In-chart Docs button. Alt+G still opens the short guide on the chart.
+  const DOCS_URL = "https://docs.limenhq.org";
   const CONFIG_KEY = "limen_config";
   const LOG_KEY = "limen_log";
   const PREFS_KEY = "limen_prefs";
@@ -510,7 +509,9 @@
     const statusTip = blocked ? viewOnlyReason(s) : live ? "Live account. Orders are real money." : "";
     $("#ns-status-text").textContent = label;
     setTitle($("#ns-status-text"), statusTip);
-    $("#ns-status").classList.toggle("ns-hidden", !label);
+    const statusEl = $("#ns-status");
+    statusEl.classList.toggle("ns-hidden", !label);
+    statusEl.classList.toggle("ns-live", live);
     root.classList.toggle("ns-live", live);
     root.classList.toggle("ns-armed", !blocked && !!s.connected && !!s.isDemo);
 

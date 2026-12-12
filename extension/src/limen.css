@@ -71,6 +71,8 @@
 .ns-compact .ns-panel-body{padding:14px 16px}
 .ns-compact .ns-table td{padding:10px 8px}
 @media(max-width:1050px){#ns-toolbar{left:12px;transform:none;max-width:calc(100vw - 24px)}.ns-brand-copy{display:none}.ns-status{display:none}}
+/* The LIVE badge stays visible on narrow chart windows. Other status labels stay hidden. */
+@media(max-width:1050px){.ns-status.ns-live{display:flex}}
 @media(max-width:700px){.ns-panel,#ns-settings{left:10px;right:10px;top:90px;width:auto;max-width:none}.ns-settings-grid{grid-template-columns:1fr}.ns-panel-body{padding:15px}.ns-table th:nth-child(2),.ns-table td:nth-child(2){display:none}}
 
 /* v0.5 refinements */

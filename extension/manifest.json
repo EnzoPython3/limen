@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Limen Trading Tools",
   "short_name": "Limen",
-  "version": "1.5.1",
+  "version": "1.5.2",
   "description": "Chart trading toolbar for Trade Nation. Works on live and practice accounts. Made4Trading stays view only.",
   "permissions": [
     "storage"

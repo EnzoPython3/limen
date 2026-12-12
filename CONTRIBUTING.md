@@ -127,7 +127,7 @@ Limen is licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) 
 
 By submitting a contribution, you agree that your contribution is licensed under the Apache License, Version 2.0, the same terms that cover the project (inbound = outbound). You confirm that you have the right to license the contribution on those terms.
 
-The Limen name and logo are trademarks of Enzo Snyman. They are not covered by the licence, and a contribution does not grant anyone the right to use them.
+The Limen name and logo are trademarks of Enzo Snyman (https://enzosnyman.com) and Bennie Wel (The Desk, https://benniewel.org/). They are not covered by the licence, and a contribution does not grant anyone the right to use them.
 
 ## Conduct and security
 
