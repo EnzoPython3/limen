@@ -1,0 +1,402 @@
+
+#ns-root{--bg:#18232d;--bg2:#22313c;--panel:#edf2f5;--panel2:#e3eaee;--ink:#182630;--muted:#647681;--line:#c8d4db;--mint:#65d6c0;--mint2:#187c72;--amber:#e5a84b;--red:#bd555b;position:fixed;inset:0;z-index:2147483000;pointer-events:none;font:14px/1.4 Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);color-scheme:light}
+#ns-root *{box-sizing:border-box}
+#ns-root button,#ns-root input{font:inherit}
+#ns-toolbar{pointer-events:auto;position:fixed;top:44px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:6px 11px;min-height:48px;max-width:calc(100vw - 28px);overflow-x:auto;white-space:nowrap;background:rgba(24,35,45,.97);border:1px solid #40535f;border-radius:11px;box-shadow:0 7px 22px #06111b55;color:#f4f7f8}
+.ns-brand{display:flex;align-items:center;gap:10px;padding-right:14px;border-right:1px solid #40535f}
+.ns-mark{width:29px;height:29px;display:grid;place-items:center;border-radius:11px;background:var(--mint);color:#102c31;font-size:17px;font-weight:850}
+.ns-brand-copy{display:flex;flex-direction:column;gap:1px}
+.ns-brand-copy b{font-size:12px;letter-spacing:1.6px}
+.ns-brand-copy small{font-size:9px;letter-spacing:1.8px;color:#9eb0ba}
+.ns-group{display:flex;flex-direction:column;gap:2px;min-width:62px}
+.ns-overline{font-size:9px;letter-spacing:1.1px;font-weight:800;color:#9eb0ba}
+.ns-tool-btn{height:31px;padding:0 12px;border:1px solid #40535f;border-radius:8px;background:#263844;color:#edf3f5;cursor:pointer;font-weight:650}
+.ns-tool-btn:hover{background:#314956;border-color:#66818c}
+.ns-caret{color:var(--mint);margin-left:7px}
+.ns-divider{height:29px;width:1px;background:#40535f;flex:none}
+.ns-input{height:30px;width:55px;padding:0 8px;border:1px solid #536a76;border-radius:8px;background:#101b23;color:#fff;text-align:center;font-weight:700;outline:none}
+.ns-input:focus{border-color:var(--mint)}
+.ns-trade-btn{height:36px;min-width:78px;border:1px solid transparent;border-radius:9px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;cursor:pointer;color:white}
+.ns-trade-btn small{font-size:9px;letter-spacing:1.4px;font-weight:800;opacity:.8}
+.ns-trade-btn b{font-size:14px}
+.ns-sell{background:#78444a;border-color:#a85b62}.ns-buy{background:#176f69;border-color:#23988b}
+.ns-window-toggle{background:#29454b;border-color:#42756e;color:#a4f1e3}
+.ns-count{margin-left:7px;border-radius:20px;background:var(--mint);color:#102c31;padding:2px 6px;font-size:10px}
+.ns-settings-toggle{width:32px;padding:0;font-size:17px}
+.ns-status{display:flex;align-items:center;gap:7px;color:#aebdc5;font-size:9px;letter-spacing:1px;font-weight:800}
+.ns-dot{width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 3px #e5a84b22}
+.ns-panel{pointer-events:auto;position:fixed;top:112px;left:36px;width:520px;max-width:calc(100vw - 32px);background:var(--panel);border:1px solid #c0ccd3;border-radius:16px;box-shadow:0 22px 65px #07111b66;overflow:hidden;color:var(--ink)}
+#ns-settings{top:120px;right:42px;left:auto;width:680px;display:none}
+.ns-panel-head{min-height:54px;padding:11px 16px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(110deg,#e4edf0,#f1f5f7);border-bottom:1px solid var(--line);cursor:move;user-select:none}
+.ns-head-left{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ns-kicker{font-size:9px;letter-spacing:1.4px;color:#70828c;font-weight:850}
+.ns-panel-title{font-size:17px;font-weight:760;letter-spacing:-.2px}
+.ns-window-actions{display:flex;gap:6px}
+.ns-icon-btn{width:34px;height:34px;border:1px solid #d0dbe0;border-radius:9px;background:#f8fafb;color:#526671;cursor:pointer;font-size:19px}
+.ns-icon-btn:hover{background:#dce9eb;color:#14252e}
+.ns-panel-body{padding:15px 17px 17px}
+.ns-toolbar-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.ns-tabs{display:flex;align-items:center;gap:5px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.ns-tab{padding:8px 12px 9px;border:0;border-bottom:3px solid transparent;background:transparent;color:#667782;font-size:13px;font-weight:700;cursor:pointer}
+.ns-tab.active{border-bottom-color:var(--mint2);color:#182630}
+.ns-pill{display:inline-flex;align-items:center;padding:4px 8px;border-radius:6px;background:#dce6ea;color:#4e626d;font-size:10px;font-weight:800;letter-spacing:.3px}
+.ns-pill.demo{background:#fff0d8;color:#81571a}
+.ns-switch{display:inline-flex;align-items:center;gap:9px;color:#536570;font-size:12px;cursor:pointer}
+.ns-switch input{appearance:none;width:38px;height:21px;margin:0;border-radius:20px;background:#c2cdd3;position:relative;cursor:pointer;transition:.15s}
+.ns-switch input:before{content:"";position:absolute;left:3px;top:3px;width:15px;height:15px;border-radius:50%;background:white;box-shadow:0 1px 3px #0003;transition:.15s}
+.ns-switch input:checked{background:var(--mint2)}
+.ns-switch input:checked:before{left:20px}
+.ns-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.ns-table th{padding:8px 9px;text-align:left;color:#71818b;font-size:10px;letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid var(--line)}
+.ns-table td{padding:13px 9px;border-bottom:1px solid #d6e0e5;font-size:13px;vertical-align:middle}
+.ns-side{color:var(--muted);font-size:11px;font-weight:850;letter-spacing:.7px}
+.ns-positive{color:#16836f;font-weight:800}
+.ns-actions{white-space:nowrap}
+.ns-mini-btn{min-height:28px;padding:0 9px;border:1px solid #c4d1d8;border-radius:8px;background:#f9fbfc;color:#31434d;font-size:11px;font-weight:700;cursor:pointer}
+.ns-mini-btn:hover{border-color:#77a9a0;background:#e8f4f1}
+.ns-mini-btn.primary{background:#d8f0eb;border-color:#a5d8ce;color:#176b61}
+.ns-mini-btn.danger{background:#f9e6e6;border-color:#ecc4c4;color:#a43e43}
+.ns-toggle-group{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.ns-bottom-actions{margin:13px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.ns-empty{padding:34px;text-align:center;background:#e5ecef;border-radius:10px;color:#75838d}
+.ns-settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ns-setting-card{min-height:105px;padding:17px;border:1px solid #d0dce2;background:#f7f9fa;border-radius:11px;display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+.ns-setting-card strong{font-size:13px}
+.ns-setting-card small{color:#71808a;font-size:11px;min-height:16px}
+.ns-section-title{margin:0 0 14px;font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:#71808a;font-weight:850}
+.ns-note{margin-top:20px;padding:13px 15px;border-radius:9px;background:#fff2dc;color:#79571e;font-size:11px;border:1px solid #f0d7a7}
+.ns-footer{display:flex;justify-content:space-between;gap:12px;padding:9px 16px;background:#e4ebef;border-top:1px solid var(--line);color:#71808a;font-size:10px}
+.ns-hidden{display:none!important}
+.ns-compact{width:520px!important}
+.ns-compact .ns-panel-body{padding:14px 16px}
+.ns-compact .ns-table td{padding:10px 8px}
+@media(max-width:1050px){#ns-toolbar{left:12px;transform:none;max-width:calc(100vw - 24px)}.ns-brand-copy{display:none}.ns-status{display:none}}
+@media(max-width:700px){.ns-panel,#ns-settings{left:10px;right:10px;top:90px;width:auto;max-width:none}.ns-settings-grid{grid-template-columns:1fr}.ns-panel-body{padding:15px}.ns-table th:nth-child(2),.ns-table td:nth-child(2){display:none}}
+
+/* v0.5 refinements */
+#ns-toolbar .ns-brand{gap:8px;padding-right:10px}
+#ns-toolbar .ns-brand-copy b{font-size:10px;letter-spacing:1.25px}
+#ns-toolbar .ns-brand-copy small{font-size:8px;letter-spacing:1.35px}
+#ns-toolbar .ns-overline{font-size:8px;letter-spacing:.8px}
+#ns-toolbar .ns-status{font-size:8px}
+#ns-positions .ns-panel-title{font-size:14px}
+#ns-positions .ns-side{font-size:10px;margin-top:2px}
+#ns-positions .ns-table th:last-child{width:190px}
+#ns-positions .ns-actions{display:flex;align-items:center;gap:5px}
+#ns-positions .icon-edit{font-size:15px;line-height:1}
+#ns-positions .ns-pill.demo{display:none}
+/* v0.6: live data states */
+.ns-negative{color:#b2434c;font-weight:800}
+#ns-root.ns-armed .ns-dot{background:#23988b;box-shadow:0 0 0 3px #23988b33}
+#ns-root.ns-live .ns-dot{background:#d0474f;box-shadow:0 0 0 3px #d0474f44}
+#ns-root.ns-live .ns-status{color:#ff9aa0}
+#ns-log div{padding:2px 0}
+/* v0.7: toolbar pinned to the top by default, can be dragged out to float */
+.ns-grip{cursor:grab;color:#9eb0ba;font-size:16px;padding:0 2px;user-select:none;touch-action:none}
+.ns-grip:active{cursor:grabbing}
+#ns-root.ns-docked #ns-toolbar{top:0;left:0;right:0;transform:none;max-width:none;width:100%;min-height:48px;border-radius:0;border-width:0 0 1px;box-shadow:0 3px 10px #06111b44}
+#ns-root:not(.ns-docked) #ns-toolbar{transform:none}
+html.ns-page-docked body{margin-top:48px !important;height:calc(100vh - 48px) !important}
+.ns-donate-toggle{background:#3b3324;border-color:#7a6236;color:#f3cf8f}
+.ns-dock-btn{font-size:12px}
+#ns-donate{top:120px;right:42px;left:auto;width:420px;display:none}
+#ns-donate .ns-panel-body p{margin:0 0 12px;color:var(--muted)}
+.ns-donate-method{display:flex;flex-direction:column;gap:2px;padding:12px 14px;margin-bottom:8px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);text-decoration:none}
+.ns-donate-method:hover{border-color:var(--mint2)}
+.ns-donate-method small{color:var(--muted)}
+/* v0.8: spread, market card, guide */
+.ns-spread{font-size:11px;font-weight:800;color:#9eb0ba;min-width:26px;text-align:center}
+#ns-market-card{top:64px;left:180px;width:320px;display:none}
+#ns-guide{top:64px;right:42px;left:auto;width:520px;max-height:calc(100vh - 90px);overflow:auto;display:none}
+.ns-guide-body ol,.ns-guide-body ul{margin:0 0 12px;padding-left:20px}
+.ns-guide-body li{margin:3px 0}
+.ns-kv td:first-child{color:var(--muted);width:45%}
+#ns-root kbd{font:700 11px/1 ui-monospace,Menlo,monospace;padding:3px 6px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;background:#fff}
+#ns-change-market{margin-top:10px}
+/* v0.9: trade box, orders, edit window */
+.ns-hidden{display:none!important}
+.ns-quick{display:flex;align-items:center;gap:8px;margin-bottom:12px;padding:8px;border-radius:12px;background:var(--bg)}
+.ns-quick-btn{height:40px;min-width:96px;border:1px solid transparent;border-radius:9px;display:flex;flex-direction:column;justify-content:center;align-items:center;cursor:pointer;color:#fff}
+.ns-quick-btn small{font-size:9px;letter-spacing:1.4px;font-weight:800;opacity:.8}
+.ns-quick-btn b{font-size:15px}
+.ns-quick-note{margin-left:auto;font-size:10px;color:#9eb0ba;letter-spacing:.3px}
+.ns-total{font-size:13px;font-weight:800}
+#ns-positions .ns-tab{display:flex;align-items:center;gap:6px}
+.ns-pnl{font-size:17px;white-space:nowrap}
+.ns-pnl small{font-size:10px;margin-left:3px;opacity:.75}
+.ns-levels{font-size:11px;color:var(--muted);line-height:1.5;white-space:nowrap}
+.ns-dir-buy{color:#16836f}.ns-dir-sell{color:#b2434c}
+#ns-positions .ns-actions{justify-content:flex-end}
+#ns-positions .ns-actions .ns-mini-btn{min-width:30px;padding:0 7px}
+.ns-box-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+.ns-compact .ns-quick-note,.ns-compact .ns-levels,.ns-compact .ns-table th:nth-child(3){display:none}
+#ns-edit{top:140px;left:420px;width:400px;display:none}
+.ns-edit-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ns-edit-grid label{display:flex;flex-direction:column;gap:4px;font-size:9px;letter-spacing:1px;font-weight:800;color:var(--muted)}
+.ns-edit-grid .ns-input{width:100%;height:34px;background:#fff;color:var(--ink);border-color:var(--line);text-align:left}
+#ns-edit.ns-edit-pos .ns-edit-side,#ns-edit.ns-edit-pos .ns-edit-stake,#ns-edit:not(.ns-edit-new) .ns-edit-side{display:none}
+#ns-edit.ns-edit-pos .ns-edit-level input{background:var(--panel2)}
+.ns-risk{margin-top:12px;padding:10px 12px;border-radius:10px;background:#fff;border:1px solid var(--line);font-size:12px;line-height:1.6}
+.ns-edit-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+#ns-positions .ns-side{color:var(--muted);font-weight:650;letter-spacing:.2px}
+.ns-edit-grid .ns-input{font-size:14px}
+/* v0.10: chart lines toggle */
+.ns-lines-toggle{opacity:.6}
+.ns-lines-toggle.ns-on{opacity:1;background:#3b3324;border-color:#7a6236;color:#f3cf8f}
+/* v1.0: Precision look. Graphite panels, ice text, mint for profit and buy,
+   amber for warnings and toggles, red for loss and sell. Layout unchanged. */
+#ns-root{--bg:#121619;--bg2:#1a2024;--panel:#171c20;--panel2:#1f262b;--ink:#e6eef2;--muted:#8a99a3;--line:#2b343a;--ice:#cfe6f2;--mint:#4fd1b0;--mint2:#2fb594;--amber:#f0b44c;--red:#e0626a;color-scheme:dark;color:var(--ink)}
+#ns-toolbar{background:rgba(18,22,25,.97);border-color:#2b343a;color:var(--ice);box-shadow:0 6px 20px #0008}
+#ns-root.ns-docked #ns-toolbar{box-shadow:0 2px 10px #0007}
+.ns-brand{border-right-color:#2b343a}
+.ns-mark{background:#141b21;border:1px solid #2a3943;border-radius:8px}
+.ns-brand-copy small,.ns-overline,.ns-spread,.ns-status,.ns-grip{color:#7f909a}
+.ns-divider{background:#2b343a}
+.ns-tool-btn{background:#1c2328;border-color:#2f3a41;color:var(--ice)}
+.ns-tool-btn:hover{background:#243038;border-color:#4a5a63}
+.ns-input{background:#0c1013;border-color:#33414a;color:#fff;font-variant-numeric:tabular-nums}
+.ns-input:focus{border-color:var(--ice);box-shadow:0 0 0 2px #cfe6f233}
+.ns-trade-btn,.ns-quick-btn{transition:transform .05s,filter .1s;font-variant-numeric:tabular-nums}
+.ns-trade-btn:active,.ns-quick-btn:active{transform:scale(.97)}
+.ns-sell{background:#5a2a30;border-color:#a3474f}.ns-buy{background:#155a4c;border-color:#2fb594}
+.ns-sell:hover{filter:brightness(1.15)}.ns-buy:hover{filter:brightness(1.15)}
+.ns-busy{filter:saturate(.4) brightness(.8);cursor:progress}
+.ns-window-toggle{background:#15302b;border-color:#2a5a4f;color:#9ff0da}
+.ns-count{background:var(--mint);color:#0d1a1c}
+.ns-dot{background:var(--amber)}
+#ns-root.ns-armed .ns-dot{background:var(--mint);box-shadow:0 0 0 3px #4fd1b033}
+#ns-root.ns-live .ns-dot{background:var(--red);box-shadow:0 0 0 3px #e0626a44}
+.ns-trail-toggle,.ns-lines-toggle{opacity:.6}
+.ns-trail-toggle.ns-on,.ns-lines-toggle.ns-on{opacity:1;background:#3a2f18;border-color:#8a6a2c;color:#f6d08a}
+.ns-panel{background:var(--panel);border-color:#2b343a;color:var(--ink);box-shadow:0 20px 60px #000a}
+.ns-panel-head{background:linear-gradient(110deg,#1b2125,#161b1e);border-bottom-color:var(--line)}
+.ns-kicker,.ns-section-title,.ns-table th{color:#7f909a}
+.ns-icon-btn{background:#1f262b;border-color:#303a41;color:#a9b8c1}
+.ns-icon-btn:hover{background:#2a343b;color:#fff}
+.ns-tabs{border-bottom-color:var(--line)}
+.ns-tab{color:#7f909a}.ns-tab.active{color:var(--ice);border-bottom-color:var(--mint)}
+.ns-pill{background:#243038;color:#a9b8c1}
+.ns-switch{color:#a9b8c1}
+.ns-switch input{background:#33414a}
+.ns-switch input:checked{background:var(--mint2)}
+.ns-table td{border-bottom-color:#232b30}
+.ns-mini-btn{background:#1f262b;border-color:#334047;color:#d4e0e6}
+.ns-mini-btn:hover{background:#26333a;border-color:#4f8f80}
+.ns-mini-btn.primary{background:#143a32;border-color:#2a6f5f;color:#9ff0da}
+.ns-mini-btn.danger{background:#3a1d21;border-color:#7a353c;color:#ffb3b8}
+.ns-mini-btn:disabled{opacity:.4;cursor:default}
+.ns-positive,.ns-dir-buy{color:var(--mint)}
+.ns-negative,.ns-dir-sell{color:var(--red)}
+.ns-empty{background:#1b2125;color:#7f909a}
+.ns-setting-card{background:#1b2125;border-color:#2b343a}
+.ns-setting-card small{color:#8a99a3}
+.ns-note{background:#2d2616;border-color:#5c4a22;color:#f3d79c}
+.ns-footer{background:#14181b;border-top-color:var(--line);color:#7f909a}
+.ns-quick{background:#0e1215}
+.ns-quick-note{color:#7f909a}
+.ns-edit-grid .ns-input{background:#0c1013;color:#fff;border-color:#33414a}
+#ns-edit.ns-edit-pos .ns-edit-level input{background:#1f262b}
+.ns-risk{background:#1b2125;border-color:#2b343a}
+.ns-donate-method{background:#1b2125;color:var(--ink)}
+#ns-root kbd{background:#1f262b;color:var(--ice)}
+.ns-tag{display:inline-block;margin-left:4px;padding:1px 5px;border-radius:4px;background:#3a2f18;color:#f6d08a;font-size:9px;font-weight:800;letter-spacing:.5px}
+.ns-tag.ok{background:#143a32;color:#9ff0da}
+.ns-edit-trail{grid-column:1/-1;font-size:12px!important;letter-spacing:0!important;font-weight:600!important;flex-direction:row!important;align-items:center}
+#ns-edit:not(.ns-edit-pos) .ns-edit-trail{display:none!important}
+.ns-speed{font-size:12px;font-weight:700;color:var(--ice)}
+#ns-log small{color:#7f909a}
+/* History and calendar */
+#ns-history{top:90px;left:auto;right:42px;width:600px;max-height:calc(100vh - 110px);overflow:auto;display:none}
+.ns-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}
+.ns-stat{padding:8px 10px;border-radius:9px;background:#1b2125;border:1px solid #2b343a;display:flex;flex-direction:column;gap:2px}
+.ns-stat small{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:#7f909a}
+.ns-stat b{font-size:15px;font-variant-numeric:tabular-nums}
+.ns-money{font-size:10px;color:#7f909a;font-weight:600}
+.ns-h-list .ns-pnl{text-align:right}
+.ns-cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.ns-cal-row{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px}
+.ns-cal-dow span{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:#7f909a;text-align:center}
+.ns-cal-day{min-height:54px;padding:4px 5px;border:1px solid #2b343a;border-radius:7px;background:#1b2125;color:var(--ink);display:flex;flex-direction:column;align-items:flex-start;gap:1px;cursor:pointer;font-variant-numeric:tabular-nums}
+.ns-cal-day.empty{background:transparent;border-color:transparent;cursor:default}
+.ns-cal-day i{font-style:normal;font-size:10px;color:#7f909a}
+.ns-cal-day b{font-size:12px}
+.ns-cal-day small{font-size:9px;color:#7f909a}
+.ns-cal-day.win{background:#123129;border-color:#2a6f5f}.ns-cal-day.win b{color:var(--mint)}
+.ns-cal-day.loss{background:#341b1f;border-color:#7a353c}.ns-cal-day.loss b{color:var(--red)}
+.ns-cal-day.today{outline:1px solid var(--ice)}
+#ns-h-list a{color:var(--ice)}
+@media(max-width:700px){.ns-stats{grid-template-columns:repeat(3,1fr)}#ns-history{left:10px;right:10px;width:auto}}
+.ns-settings-grid + .ns-section-title{margin-top:22px}
+#ns-settings{max-height:calc(100vh - 100px);overflow:auto}
+#ns-root .ns-edit-grid .ns-input{font-size:15px;font-weight:650;letter-spacing:0;font-variant-numeric:tabular-nums}
+
+/* v1.1: order at a price, candle countdown, toast */
+.ns-order-row{display:flex;align-items:center;gap:3px}
+#ns-toolbar .ns-order-at .ns-input{width:76px}
+#ns-toolbar .ns-order-at .ns-mini-btn{min-height:30px;width:26px;padding:0;color:#fff;font-weight:800}
+#ns-toolbar .ns-order-at .ns-mini-btn.ns-sell{background:#5a2a30;border-color:#a3474f}
+#ns-toolbar .ns-order-at .ns-mini-btn.ns-buy{background:#155a4c;border-color:#2fb594}
+.ns-countdown{min-width:42px;text-align:center;font:700 12px/1 ui-monospace,Menlo,Consolas,monospace;color:var(--ice);font-variant-numeric:tabular-nums}
+.ns-countdown:empty{display:none}
+.ns-countdown.soon{color:var(--amber)}
+.ns-toast{pointer-events:none;position:fixed;top:58px;left:50%;transform:translate(-50%,-6px);max-width:min(560px,calc(100vw - 40px));padding:8px 14px;border-radius:8px;background:#1f262b;border:1px solid #334047;color:#e6eef2;font-size:12px;font-weight:600;box-shadow:0 6px 20px #0008;opacity:0;transition:opacity .15s,transform .15s}
+.ns-toast.show{opacity:1;transform:translate(-50%,0)}
+.ns-toast.ns-negative{border-color:#7a353c;color:#ffb3b8}
+
+/* v1.2: light mode (Settings, or the ☀ button). Same layout, light surfaces. */
+#ns-root.ns-light{--bg:#f5f7f8;--bg2:#eef2f4;--panel:#fbfcfc;--panel2:#eef2f4;--ink:#16212a;--muted:#5f6f79;--line:#d5dee3;--ice:#1d3a4a;--mint:#12806b;--mint2:#17a084;--amber:#b9791a;--red:#c2414b;color-scheme:light}
+#ns-root.ns-light #ns-toolbar{background:rgba(250,251,252,.97);border-color:#d5dee3;color:var(--ink);box-shadow:0 6px 20px #0b1a2422}
+#ns-root.ns-light.ns-docked #ns-toolbar{box-shadow:0 2px 10px #0b1a2418}
+#ns-root.ns-light .ns-brand{border-right-color:#d5dee3}
+#ns-root.ns-light .ns-brand-copy small,#ns-root.ns-light .ns-overline,#ns-root.ns-light .ns-spread,#ns-root.ns-light .ns-status,#ns-root.ns-light .ns-grip,
+#ns-root.ns-light .ns-kicker,#ns-root.ns-light .ns-section-title,#ns-root.ns-light .ns-table th,#ns-root.ns-light .ns-tab,#ns-root.ns-light .ns-quick-note,
+#ns-root.ns-light #ns-log small,#ns-root.ns-light .ns-stat small,#ns-root.ns-light .ns-money,#ns-root.ns-light .ns-cal-dow span,
+#ns-root.ns-light .ns-cal-day i,#ns-root.ns-light .ns-cal-day small{color:#5f6f79}
+#ns-root.ns-light .ns-divider{background:#d5dee3}
+#ns-root.ns-light .ns-tool-btn{background:#f0f3f5;border-color:#cfd9df;color:var(--ink)}
+#ns-root.ns-light .ns-tool-btn:hover{background:#e4eaee;border-color:#aebcc4}
+#ns-root.ns-light .ns-input,#ns-root.ns-light .ns-edit-grid .ns-input{background:#fff;border-color:#c4d0d7;color:#16212a}
+#ns-root.ns-light .ns-input:focus{border-color:#1d3a4a;box-shadow:0 0 0 2px #1d3a4a22}
+#ns-root.ns-light .ns-sell{background:#c2414b;border-color:#a3343d;color:#fff}
+#ns-root.ns-light .ns-buy{background:#12806b;border-color:#0e6a58;color:#fff}
+#ns-root.ns-light .ns-window-toggle{background:#e3f4ef;border-color:#9fd4c6;color:#0e6a58}
+#ns-root.ns-light .ns-count{background:#12806b;color:#fff}
+#ns-root.ns-light .ns-trail-toggle.ns-on,#ns-root.ns-light .ns-lines-toggle.ns-on{background:#fbf0dc;border-color:#e0b66a;color:#7a4f0e}
+#ns-root.ns-light .ns-panel{background:var(--panel);border-color:#d5dee3;color:var(--ink);box-shadow:0 20px 60px #0b1a2433}
+#ns-root.ns-light .ns-panel-head{background:linear-gradient(110deg,#f1f4f6,#fbfcfc)}
+#ns-root.ns-light .ns-icon-btn{background:#f0f3f5;border-color:#cfd9df;color:#3c4c56}
+#ns-root.ns-light .ns-icon-btn:hover{background:#e4eaee;color:#16212a}
+#ns-root.ns-light .ns-pill{background:#e6ecef;color:#3c4c56}
+#ns-root.ns-light .ns-switch{color:#3c4c56}
+#ns-root.ns-light .ns-switch input{background:#c4d0d7}
+#ns-root.ns-light .ns-table td{border-bottom-color:#e3e9ec}
+#ns-root.ns-light .ns-mini-btn{background:#f0f3f5;border-color:#cfd9df;color:#16212a}
+#ns-root.ns-light .ns-mini-btn:hover{background:#e4eaee;border-color:#8fc4b6}
+#ns-root.ns-light .ns-mini-btn.primary{background:#e3f4ef;border-color:#9fd4c6;color:#0e6a58}
+#ns-root.ns-light .ns-mini-btn.danger{background:#fbe9ea;border-color:#e3a5aa;color:#a3343d}
+#ns-root.ns-light .ns-empty,#ns-root.ns-light .ns-setting-card,#ns-root.ns-light .ns-risk,#ns-root.ns-light .ns-donate-method,
+#ns-root.ns-light .ns-stat,#ns-root.ns-light .ns-cal-day{background:#f3f6f7;border-color:#dde4e8;color:var(--ink)}
+#ns-root.ns-light .ns-cal-day.empty{background:transparent;border-color:transparent}
+#ns-root.ns-light .ns-setting-card small{color:#5f6f79}
+#ns-root.ns-light .ns-note{background:#fbf3e2;border-color:#e6c98f;color:#6b4a12}
+#ns-root.ns-light .ns-footer{background:#f1f4f6;color:#5f6f79}
+#ns-root.ns-light .ns-quick{background:#f1f4f6}
+#ns-root.ns-light #ns-edit.ns-edit-pos .ns-edit-level input{background:#eef2f4}
+#ns-root.ns-light kbd{background:#e6ecef;color:var(--ink)}
+#ns-root.ns-light .ns-tag{background:#fbf0dc;color:#7a4f0e}
+#ns-root.ns-light .ns-tag.ok{background:#e3f4ef;color:#0e6a58}
+#ns-root.ns-light .ns-cal-day.win{background:#e3f4ef;border-color:#9fd4c6}
+#ns-root.ns-light .ns-cal-day.loss{background:#fbe9ea;border-color:#e3a5aa}
+#ns-root.ns-light .ns-toast{background:#fff;border-color:#cfd9df;color:#16212a;box-shadow:0 6px 20px #0b1a2433}
+#ns-root.ns-light .ns-toast.ns-negative{border-color:#e3a5aa;color:#a3343d}
+#ns-root.ns-light #ns-toolbar .ns-order-at .ns-mini-btn.ns-sell{background:#c2414b;border-color:#a3343d}
+#ns-root.ns-light #ns-toolbar .ns-order-at .ns-mini-btn.ns-buy{background:#12806b;border-color:#0e6a58}
+.ns-theme-toggle{min-width:32px}
+
+/* v1.3: one market per window, stacked trades, close winners / losers */
+.ns-mkt-chip{margin-left:10px;padding:2px 8px;border-radius:6px;background:#3a2f18;color:#f6d08a;font-size:11px;font-weight:800;letter-spacing:.3px;white-space:nowrap}
+.ns-row-switches{display:inline-flex;align-items:center;gap:14px}
+.ns-box-actions{flex-wrap:wrap;align-items:center}
+.ns-box-gap{flex:1}
+.ns-every-row{border-top:1px dashed var(--line);padding-top:10px}
+.ns-sum-label{color:var(--muted);font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.ns-table tr.ns-sum-row td{background:#1d252a;border-top:1px solid #334047}
+.ns-table tr.ns-sum-row .ns-money{display:block;color:var(--muted);font-weight:600}
+.ns-table tr.ns-group-head td{padding:12px 9px 6px;color:var(--muted);font-size:10px;letter-spacing:1px;text-transform:uppercase;border-bottom:1px dashed var(--line)}
+.ns-table tr.ns-other td{opacity:.5}
+.ns-table tr.ns-other:hover td{opacity:.85}
+.ns-other-note{margin-top:10px;font-size:12px;color:var(--muted)}
+.ns-other-note a{color:var(--mint);font-weight:700}
+.ns-mini-btn.ns-win-btn{color:var(--mint)}
+.ns-mini-btn.ns-lose-btn{color:#ffb3b8}
+.ns-h-market{min-width:150px;height:28px;padding:0 6px;font-size:12px}
+#ns-root.ns-light .ns-mkt-chip{background:#fbf0dc;color:#7a4f0e}
+#ns-root.ns-light .ns-table tr.ns-sum-row td{background:#eef3f5;border-top-color:#cfd9df}
+#ns-root.ns-light .ns-mini-btn.ns-win-btn{color:#0e6a58}
+#ns-root.ns-light .ns-mini-btn.ns-lose-btn{color:#a3343d}
+#ns-root.ns-light .ns-other-note a{color:#0e6a58}
+.ns-table tr.ns-sum-row td.ns-sum-cell{text-align:right}
+
+/* v1.4: official close could not be fetched */
+#ns-root .ns-tool-btn.ns-warn { box-shadow: inset 0 -2px 0 #e0a43a; }
+#ns-root #ns-close-source { width: auto; min-width: 160px; }
+
+/* v1.4.1 layout: the toolbar wraps to two rows instead of scrolling, and every
+   window fits the screen below it. --ns-bar-h is the toolbar's real height. */
+#ns-toolbar{flex-wrap:wrap;overflow:visible;row-gap:6px;column-gap:10px;max-width:calc(100vw - 16px)}
+#ns-toolbar .ns-bar-trade,#ns-toolbar .ns-bar-tools{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
+#ns-toolbar .ns-bar-tools{margin-left:auto}
+html.ns-page-docked body{margin-top:var(--ns-bar-h,48px) !important;height:calc(100vh - var(--ns-bar-h,48px)) !important}
+#ns-toolbar .ns-symbol{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ns-toolbar .ns-tool-btn,#ns-toolbar .ns-trade-btn{flex:none;white-space:nowrap}
+/* Entry order: one even row, same height as the other boxes */
+#ns-toolbar .ns-order-at{min-width:0}
+#ns-toolbar .ns-order-at .ns-order-row{display:flex;align-items:center;gap:5px}
+#ns-toolbar .ns-order-at .ns-input{width:84px;height:30px}
+#ns-toolbar .ns-order-at .ns-mini-btn{height:30px;min-height:30px;width:30px;flex:none;border-radius:8px}
+#ns-toolbar .ns-countdown{flex:none}
+#ns-toolbar .ns-countdown:empty{display:none}
+#ns-viewonly-note{flex:1 0 100%;margin:2px 0 0;padding:1px 2px 0;color:#f3cf8f;font-size:12px;font-weight:650;letter-spacing:0;line-height:1.35;white-space:normal}
+#ns-root.ns-viewonly .ns-trade-btn:disabled,#ns-root.ns-viewonly .ns-quick-btn:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.35)}
+.ns-trade-btn:disabled{cursor:not-allowed}
+#ns-toolbar .ns-cd-divider:has(+ .ns-countdown:empty){display:none}
+/* Narrow screens: the trade controls wrap inside too (entry order to the next row) */
+@media(max-width:820px){#ns-toolbar .ns-bar-trade{flex-wrap:wrap;row-gap:6px}#ns-toolbar .ns-bar-tools{margin-left:0;flex-wrap:wrap;row-gap:6px}.ns-brand{display:none}}
+/* Windows: never wider or taller than the screen; the header stays in view */
+#ns-root .ns-panel{max-width:calc(100vw - 20px);max-height:calc(100vh - var(--ns-bar-h,48px) - 24px);overflow:auto}
+#ns-root .ns-panel-head{position:sticky;top:0;z-index:2}
+#ns-root .ns-panel select.ns-input{min-width:150px;width:auto}
+#ns-root .ns-box-actions .ns-mini-btn,#ns-root .ns-tab,#ns-root .ns-mini-btn{white-space:nowrap}
+#ns-history .ns-toolbar-row{flex-wrap:wrap;row-gap:8px}
+#ns-history .ns-tabs{flex-wrap:wrap}
+#ns-history .ns-row-switches{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+@media(max-width:820px){.ns-settings-grid{grid-template-columns:1fr}.ns-stats{grid-template-columns:repeat(3,1fr)}#ns-settings,#ns-history,#ns-guide,#ns-donate{width:calc(100vw - 20px)}}
+@media(max-width:560px){.ns-edit-grid{grid-template-columns:1fr}.ns-panel,#ns-positions{width:calc(100vw - 20px)}}
+#ns-root.ns-docked .ns-toast{top:calc(var(--ns-bar-h,48px) + 10px)}
+#ns-toolbar .ns-keep{display:flex;align-items:center;gap:8px;flex:none}
+#ns-toolbar .ns-strip{display:contents}
+#ns-toolbar .ns-bar-pts{font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+#ns-toolbar .ns-bar-pts:empty{display:none}
+#ns-root:not(.ns-light) #ns-toolbar .ns-bar-pts.ns-positive{color:#7ddec8}
+#ns-root:not(.ns-light) #ns-toolbar .ns-bar-pts.ns-negative{color:#ffb3b8}
+/* Docked strip: one row of controls. 1280px is the 13-inch baseline, so Sell,
+   Buy, size, stop, target and points stay on that row and the order buttons
+   stay on screen. The wordmark is not on the strip. A floating bar can still
+   wrap. The view-only sentence, when there is one, sits under the strip. */
+#ns-root.ns-docked #ns-toolbar{flex-wrap:wrap;align-items:center;row-gap:4px;column-gap:6px;padding:4px 8px;min-height:0}
+#ns-root.ns-docked #ns-toolbar .ns-strip{display:flex;align-items:center;flex-wrap:wrap;gap:6px;width:100%;min-width:0}
+#ns-root.ns-docked #ns-toolbar .ns-bar-trade,
+#ns-root.ns-docked #ns-toolbar .ns-bar-tools{gap:6px;min-width:0}
+#ns-root.ns-docked #ns-toolbar .ns-bar-trade{flex:1 1 auto}
+#ns-root.ns-docked #ns-toolbar .ns-bar-tools{flex:0 0 auto;margin-left:auto}
+#ns-root.ns-docked .ns-brand-copy{display:none}
+#ns-root.ns-docked .ns-brand{gap:0;padding-right:0;border-right:0}
+#ns-root.ns-docked #ns-toolbar .ns-group{min-width:0;gap:0}
+#ns-root.ns-docked #ns-toolbar .ns-input{width:46px;height:26px;padding:0 4px}
+#ns-root.ns-docked #ns-toolbar .ns-trade-btn{height:32px;min-width:0;padding:0 7px}
+#ns-root.ns-docked #ns-toolbar .ns-trade-btn b{font-size:13px}
+#ns-root.ns-docked #ns-toolbar .ns-tool-btn{height:26px;padding:0 7px;font-size:12px}
+#ns-root.ns-docked #ns-toolbar .ns-settings-toggle{width:28px;padding:0}
+#ns-root.ns-docked #ns-toolbar .ns-order-at{flex:0 1 auto;min-width:0}
+#ns-root.ns-docked #ns-toolbar .ns-order-at .ns-input{width:62px;height:26px}
+#ns-root.ns-docked #ns-toolbar .ns-order-at .ns-mini-btn{height:26px;min-height:26px;width:26px}
+#ns-root.ns-docked #ns-toolbar .ns-symbol{max-width:108px}
+#ns-root.ns-docked #ns-toolbar .ns-divider{height:22px}
+#ns-root.ns-docked #ns-toolbar .ns-keep{gap:6px}
+/* 1280px is the 13-inch baseline: one row, nothing clipped. Narrower than that,
+   the strip may wrap so a button is not cut off the edge. */
+@media(min-width:1280px){
+  #ns-root.ns-docked #ns-toolbar .ns-strip,
+  #ns-root.ns-docked #ns-toolbar .ns-bar-trade,
+  #ns-root.ns-docked #ns-toolbar .ns-bar-tools{flex-wrap:nowrap}
+}
+/* Light mode must win over the later docked toolbar rules, or the strip stays dark
+   while the panels go light. */
+#ns-root.ns-light #ns-toolbar,
+#ns-root.ns-light.ns-docked #ns-toolbar{
+  background:rgba(250,251,252,.97);
+  border-color:#d5dee3;
+  color:var(--ink);
+  box-shadow:0 2px 10px #0b1a2418;
+}
+#ns-root:not(.ns-docked) #ns-toolbar{width:max-content;max-width:calc(100vw - 24px);right:auto}

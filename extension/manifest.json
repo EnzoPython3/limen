@@ -1,0 +1,131 @@
+{
+  "manifest_version": 3,
+  "name": "Limen Trading Tools",
+  "short_name": "Limen",
+  "version": "1.5.0",
+  "description": "Chart trading toolbar for Trade Nation. Live trading stays off until you allow it in Settings. Made4Trading stays view only.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://chart.tradenation.com/*",
+    "https://chart-cfd.tradenation.com/*",
+    "https://demochart.tradenation.com/*",
+    "https://made4trading.com/platform/charts/*",
+    "https://*.made4trading.com/platform/charts/*",
+    "https://practice.tradenation.com/*",
+    "https://platform.tradenation.com/*",
+    "https://quote.cnbc.com/*",
+    "https://query1.finance.yahoo.com/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chart.tradenation.com/*",
+        "https://chart-cfd.tradenation.com/*",
+        "https://demochart.tradenation.com/*",
+        "https://made4trading.com/platform/charts/*",
+        "https://*.made4trading.com/platform/charts/*"
+      ],
+      "js": ["src/gate.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://chart.tradenation.com/*",
+        "https://chart-cfd.tradenation.com/*",
+        "https://demochart.tradenation.com/*",
+        "https://made4trading.com/platform/charts/*",
+        "https://*.made4trading.com/platform/charts/*"
+      ],
+      "js": [
+        "src/core/redact.js",
+        "src/page/recorder.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://chart.tradenation.com/*",
+        "https://chart-cfd.tradenation.com/*",
+        "https://demochart.tradenation.com/*",
+        "https://made4trading.com/platform/charts/*",
+        "https://*.made4trading.com/platform/charts/*"
+      ],
+      "js": [
+        "src/core/protocol.js",
+        "src/core/risk.js",
+        "src/core/guard.js",
+        "src/core/journal.js",
+        "src/core/countdown.js",
+        "src/core/levels.js",
+        "src/core/stake.js",
+        "src/core/debuglog.js",
+        "src/core/orders.js",
+        "src/page/tn.js",
+        "src/page/lines.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://chart.tradenation.com/*",
+        "https://chart-cfd.tradenation.com/*",
+        "https://demochart.tradenation.com/*",
+        "https://made4trading.com/platform/charts/*",
+        "https://*.made4trading.com/platform/charts/*"
+      ],
+      "js": [
+        "src/ui-core/risk.js",
+        "src/ui-core/journal.js",
+        "src/ui-core/stake.js",
+        "src/ui-core/debuglog.js",
+        "src/core/donate.js",
+        "src/core/shortcuts.js",
+        "src/ui-core/orders.js",
+        "src/config/donate.config.js",
+        "src/content.js"
+      ],
+      "css": [
+        "src/limen.css"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://practice.tradenation.com/*",
+        "https://platform.tradenation.com/*"
+      ],
+      "js": [
+        "src/page/platform-bridge.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_title": "Limen",
+    "default_icon": {
+      "16": "icons/limen-16.png",
+      "32": "icons/limen-32.png",
+      "48": "icons/limen-48.png",
+      "128": "icons/limen-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/limen-16.png",
+    "32": "icons/limen-32.png",
+    "48": "icons/limen-48.png",
+    "128": "icons/limen-128.png"
+  }
+}

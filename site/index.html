@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" sizes="32x32">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Limen: how to use it</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark"><svg viewBox="0 0 72 72" width="24" height="24" aria-hidden="true"><line x1="6" y1="30" x2="66" y2="30" stroke="#e6a84a" stroke-width="5" stroke-linecap="round"/><line x1="22" y1="36" x2="22" y2="66" stroke="#e7eef2" stroke-width="2" opacity=".6"/><rect x="15" y="40" width="14" height="20" rx="2" fill="#c4565d"/><line x1="50" y1="4" x2="50" y2="60" stroke="#e7eef2" stroke-width="2" opacity=".6"/><rect x="43" y="12" width="14" height="40" rx="2" fill="#5fd3bd" stroke="#141b21" stroke-width="3" paint-order="stroke"/></svg></span><span><b>LIMEN</b><small>AD LIMEN · v1.5.0</small></span></div>
+  <a class="download" href="limen-1.5.0.zip" download>Download v1.5.0</a>
+</header>
+
+<div class="layout">
+<nav class="side">
+  <a href="#start">Start here</a>
+  <a href="#video">Watch: what's new in 1.4</a>
+  <a href="#install">1. Install</a>
+  <a href="#safety">2. Safety and settings</a>
+  <a href="#toolbar">3. The toolbar</a>
+  <a href="#trade">4. Buy and sell</a>
+  <a href="#box">5. The trade box</a>
+  <a href="#lines">6. Lines on the chart</a>
+  <a href="#orders">7. Working orders</a>
+  <a href="#protect">8. Breakeven and trailing</a>
+  <a href="#history">9. History and calendar</a>
+  <a href="#keys">10. Keyboard shortcuts</a>
+  <a href="#live">11. Live accounts</a>
+  <a href="#help">12. If something looks wrong</a>
+</nav>
+
+<main>
+<section id="start" class="hero">
+  <h1>Trade from the chart, fast, in points.</h1>
+  <p>Limen (Latin for "threshold", the level you trade at) is a toolbar for Trade Nation's web chart. One click buys or sells. Your positions and orders sit in one small box you can drag anywhere. Stops, targets and orders are lines on the chart that you drag to change. Profit and loss is shown in <b>points</b>, not money.</p>
+  <img src="img/overview.png" alt="Limen toolbar across the top of a Trade Nation chart, with the trade box open">
+  <p class="note">Every feature on this page was tested on a Trade Nation practice account between 30 November and 2 December 2026. Each action took about a quarter of a second to reach Trade Nation and come back.</p>
+</section>
+
+<section id="video">
+  <h2>Watch: what's new in 1.4</h2>
+  <p>A 90 second walkthrough on a practice account, with a voice and captions: buying, stacked trades with the average, the official day levels and closing from the chart.</p>
+  <video controls preload="metadata" src="video/limen-1.4-walkthrough.mp4" style="width:100%;border-radius:10px"></video>
+</section>
+
+<section id="install">
+  <h2>1. Install</h2>
+  <p>Limen works in Google Chrome and Microsoft Edge on a computer.</p>
+  <ol>
+    <li><a href="limen-1.5.0.zip" download>Download Limen</a> and unzip it. You get a folder called <code>extension</code>. Put it somewhere it can stay, for example your Documents folder. Do not delete it later: the browser runs Limen from this folder.</li>
+    <li>In Chrome, type <code>chrome://extensions</code> in the address bar. In Edge, type <code>edge://extensions</code>.</li>
+    <li>Switch on <b>Developer mode</b> (top right in Chrome, left side in Edge).</li>
+    <li>Click <b>Load unpacked</b> and choose the <code>extension</code> folder.</li>
+    <li>Open your Trade Nation platform and open a chart. If a chart was already open, reload it. The Limen toolbar appears across the top of the chart.</li>
+  </ol>
+  <p class="tip"><b>Updating later:</b> replace the folder with the new one, then click the round arrow on the Limen card in the extensions page.</p>
+</section>
+
+<section id="safety">
+  <h2>2. Safety and settings</h2>
+  <p>Limen is ready to trade as soon as the chart opens. Every click sends straight away (<b>one-click trading</b>). Only the close-many buttons (<b>Close all</b>, <b>Close winners</b>, <b>Close losers</b>, <b>Close every market</b>) and the <b>×</b> on a chart line ask first.</p>
+  <dl>
+    <dt>Live trading</dt><dd>Off until Settings, <b>Allow live account trading</b>. Turning it on asks once: live orders are real money, and Limen was tested on a practice account. After that, a live chart sends on one click, the same as a demo chart. While the switch is off, the status says <b>LIVE · BLOCKED</b> and nothing is sent. When a chart can trade, the status label is hidden.</dd>
+    <dt>Size cap</dt><dd>In Settings (<b>⚙</b> on the right of the toolbar): the biggest size one order may have. A typo like 50 instead of 5 is refused.</dd>
+    <dt>Candle countdown</dt><dd>In Settings: shows or hides the countdown to the candle close.</dd>
+    <dt>Day levels from</dt><dd>In Settings: <b>Official exchange</b> (the default) or <b>Trade Nation chart</b>. See <a href="#levels">day levels</a>.</dd>
+    <dt>Light mode</dt><dd>In Settings, or the ☀ / ☾ button on the toolbar: switches the toolbar and windows between light and dark.</dd>
+  </dl>
+  <p>Your size, stop and target stay as you left them when you reload the chart, and each market keeps its own.</p>
+</section>
+
+<section id="toolbar">
+  <h2>3. The toolbar</h2>
+  <img src="img/toolbar.png" alt="The Limen toolbar">
+  <table>
+    <tr><td>Market</td><td>The market on the chart. Click it for the spread and details.</td></tr>
+    <tr><td>Size</td><td>Money per point, for example 4 means 4 per point.</td></tr>
+    <tr><td>Stop (pts)</td><td>Stop distance in points. 0 means no stop.</td></tr>
+    <tr><td>Trail</td><td>When lit, the stop is a <a href="#protect">trailing stop</a>.</td></tr>
+    <tr><td>Target (pts)</td><td>Target distance in points. 0 means no target.</td></tr>
+    <tr><td>Sell / Buy</td><td>The live prices. The number between them is the spread.</td></tr>
+    <tr><td>Entry order</td><td>Buy or sell when the price reaches your level. Type a price and press <b>B</b> for a buy order or <b>S</b> for a sell order there, with the size, stop and target on the left. See <a href="#orders">working orders</a>.</td></tr>
+    <tr><td>Countdown</td><td>Time until the current candle closes, for the timeframe on the chart (for example 3:12 on a 5 minute chart). It turns amber in the last 10 seconds.</td></tr>
+    <tr><td>Positions</td><td>Opens the trade box. The number is how many positions are open.</td></tr>
+    <tr><td>Lines</td><td>Shows or hides the trade lines on the chart.</td></tr>
+    <tr><td>History</td><td>Closed trades, the calendar and CSV export.</td></tr>
+    <tr><td>Docs</td><td>Opens this docs site in a new tab. <kbd>Alt + G</kbd> shows the shortcuts inside the chart.</td></tr>
+  </table>
+  <p class="tip">The toolbar is pinned to the top. Drag the <b>⠿</b> grip on the left to float it anywhere; click <b>Pin</b> to put it back.</p>
+</section>
+
+<section id="trade">
+  <h2>4. Buy and sell</h2>
+  <ol>
+    <li>Set the size, and the stop and target in points.</li>
+    <li>Click <b>Buy</b> or <b>Sell</b>.</li>
+  </ol>
+  <p>The stop and target are attached to the trade straight away. The message at the bottom of the trade box tells you what was sent and how long Trade Nation took to answer, for example <i>Sent in 254 ms</i>.</p>
+  <p>A button dims while its order is on its way. Clicking it again during that moment does nothing, so a double click never sends two trades.</p>
+  <p class="tip"><b>Good to know:</b> Trade Nation nets trades. If you hold a buy and click Sell for the same size, the buy is closed; you do not get a sell next to it.</p>
+</section>
+
+<section id="box">
+  <h2>5. The trade box</h2>
+  <img src="img/tradebox.png" alt="The trade box with two stacked trades and the Total row">
+  <p><b>One market per window.</b> The box shows only the trades on the chart's market (its name is in the header). A line underneath tells you how many trades are open on other markets. Tick <b>All markets</b> to see them too, greyed out. Each chart window works on its own, so you can have Germany 40 and UK 100 side by side.</p>
+  <p>Drag it by its title bar to anywhere on the screen. <b>−</b> folds it up, <b>Compact</b> makes it narrower. The top row has its own Sell and Buy buttons.</p>
+  <p>Each position shows its direction and size, entry price, <b>profit or loss in points</b>, and its stop and target. The buttons on the right:</p>
+  <table>
+    <tr><td><b>BE</b></td><td>Breakeven: moves the stop to your entry price. Only when the trade is in profit.</td></tr>
+    <tr><td><b>✎</b></td><td>Edit the stop and target as prices. The window shows the <b>money at risk</b> and the reward for those levels before you save. Tick <i>Trailing stop</i> here to make the stop trail.</td></tr>
+    <tr><td><b>½</b></td><td>Close half.</td></tr>
+    <tr><td><b>⇄</b></td><td>Reverse: close and open the same size the other way, in one trade. With several positions on the market, all of them are reversed.</td></tr>
+    <tr><td><b>×</b></td><td>Close the position.</td></tr>
+  </table>
+  <p><b>Stacked trades:</b> with two or more trades on the market, a <b>Total</b> row shows the full size, the average entry (weighted by size), the points from that average and the money.</p>
+  <p>At the bottom: <b>BE all</b> (breakeven on every position in profit on this market), <b>New order</b>, <b>Close winners</b> and <b>Close losers</b> (only the trades in profit, or at a loss, on this market), and <b>Close all Germany 40</b> (every trade on this market). With <b>All markets</b> ticked, <b>Close every market</b> closes everything. Each one asks first and tells you how many trades it will close.</p>
+  <p>Small tags next to a position: <span class="tag">TS</span> trailing stop, <span class="tag">BE auto</span> auto breakeven is watching it, <span class="tag ok">BE ✓</span> auto breakeven has moved the stop.</p>
+</section>
+
+<section id="lines">
+  <h2>6. Lines on the chart</h2>
+  <img src="img/lines.png" alt="Entry, stop and target lines on the chart">
+  <p>Each position draws its entry, stop (<b>SL</b>, or <b>TS</b> when trailing) and target (<b>TP</b>). Working orders draw an order line.</p>
+  <ul>
+    <li><b>Drag</b> the ⇕ tag of a stop, target or order line to move it. The new price is sent when you let go, and the box updates straight away.</li>
+    <li><b>No stop or target yet?</b> The entry line shows <b>+ SL</b> and <b>+ TP</b> next to its label. Drag one up or down to where you want it and let go.</li>
+    <li>Under the current price, a small <b>countdown</b> shows the time left in the candle.</li>
+    <li>The label shows the points and money you would lose or make at that line.</li>
+    <li>Dragging an order line moves its stop and target with it, keeping the same distances.</li>
+    <li><b>×</b> on an entry tag closes that trade from the chart. It asks first.</li>
+    <li>With two or more trades open, a dotted <b>AVG</b> line marks the average entry, with its tag on the left of the chart.</li>
+    <li><b>Lines</b> on the toolbar hides or shows them all.</li>
+  </ul>
+  <h3 id="levels">Day levels</h3>
+  <p><b>Levels</b> on the toolbar shows or hides three lines: previous close, day high and day low.</p>
+  <ul>
+    <li><b>Prev close · official</b> is the exchange's official close, the same number TFC showed (taken from CNBC, with Yahoo as a backup). For the DAX that is the 17:30 Xetra close. It stays until the next day's open. Hover over the tag to see where it came from and when it was checked.</li>
+    <li><b>Day high · cash</b> and <b>Day low · cash</b> count only the exchange's opening hours (DAX 09:00 to 17:30 German time, FTSE 08:00 to 16:30 UK time, US indices 09:30 to 16:00 New York time). Before the open they are hidden.</li>
+    <li>This works for Germany 40, UK 100, Wall Street 30, US 500, US Tech 100 and South Africa 40. Gold, silver and US crude get the official close too; their high and low stay Trade Nation's own, as they trade nearly all day. US crude's close is used only when its contract month matches Trade Nation's.</li>
+    <li>Currency pairs and other markets keep Trade Nation's own levels. For currency pairs that is already the standard 17:00 New York close.</li>
+    <li>If the official close cannot be fetched, no line is drawn and the <b>Levels</b> button gets an amber underline. Limen never quietly swaps in a different number.</li>
+    <li>In Settings, <b>Day levels from</b>, choose <b>Trade Nation chart</b> to use Trade Nation's own day instead.</li>
+  </ul>
+</section>
+
+<section id="orders">
+  <h2>7. Working orders</h2>
+  <p>A working order opens a trade when the price reaches your level.</p>
+  <ul>
+    <li><b>Shift + click</b> on the chart drops a <b>buy</b> order at that price. <b>Ctrl + click</b> (<b>Cmd + click</b> on a Mac) drops a <b>sell</b> order. They use the toolbar's size, stop and target, and go straight away.</li>
+    <li>Below the market a buy order is a limit order and above it a stop order; for a sell it is the other way round. Limen picks the right one.</li>
+    <li>Or type a price in <b>Entry order</b> on the toolbar and press <b>B</b> or <b>S</b>. Handy for School Run levels.</li>
+    <li><b>Alt + click</b> on the chart, or <b>New order</b> in the trade box, opens the order window to set everything by hand.</li>
+    <li>Set size, entry, stop and target, check the risk, and click <b>Save</b>.</li>
+    <li>On the <b>Orders</b> tab: <b>✎</b> to change an order, <b>×</b> to delete it. Or drag its line.</li>
+  </ul>
+  <img src="img/order.png" alt="New order window">
+</section>
+
+<section id="protect">
+  <h2>8. Breakeven and trailing stop</h2>
+  <h3>Trailing stop</h3>
+  <p>Light up <b>Trail</b> on the toolbar. New trades then get a trailing stop at the stop distance: as the price moves your way, Trade Nation moves the stop behind it. It never moves back.</p>
+  <ul>
+    <li>Trade Nation runs the trailing stop on its own servers, so <b>it keeps working with your browser closed</b>.</li>
+    <li>To make an existing stop trail: <b>✎</b>, tick <i>Trailing stop</i>, Save. It trails at today's gap between the price and the stop.</li>
+    <li>Dragging a trailing stop's line keeps it trailing at the new gap.</li>
+    <li>The stop distance must be wide enough for Trade Nation. On South Africa 40, 15 points was refused as too close; 40 points was accepted.</li>
+  </ul>
+  <h3>Auto breakeven</h3>
+  <p>In Settings, under <b>Trade management</b>, set <b>Auto breakeven</b> to a number of points, for example 20. When a position is 20 points in profit, Limen moves its stop to the entry price, once.</p>
+  <ul>
+    <li><b>This needs the chart open.</b> Limen does it, not Trade Nation.</li>
+    <li>Positions with a trailing stop are left alone, because they already protect themselves.</li>
+    <li>0 switches it off.</li>
+  </ul>
+</section>
+
+<section id="history">
+  <h2>9. History and calendar</h2>
+  <img src="img/history.png" alt="History window with today's closed trades in points">
+  <p>Click <b>History</b> on the toolbar. Keep the Trade Nation platform tab that opened the chart open: History reads your closed trades from it.</p>
+  <ul>
+    <li><b>Today</b> asks for one day, <b>Yesterday</b> for two, and <b>7 days</b> for seven. Saved trades show straight away. Totals are trades, won and lost, win rate, points and money (money in small print).</li>
+    <li><b>Calendar</b> shows a month. Green days made points, red days lost points. Click a day to see its trades; ‹ › change the month.</li>
+    <li><b>Export CSV</b> downloads the trades you are looking at, for Excel or Google Sheets.</li>
+    <li>The market picker at the top shows the chart's market first. Choose <b>All markets</b> or another market to see those trades. The CSV file name includes the market.</li>
+    <li>⟳ reloads from Trade Nation.</li>
+  </ul>
+  <p class="tip">Trade Nation keeps two lists of closed trades (its history and its activity log), and either one can be a few minutes, sometimes longer, behind. Limen reads both and shows whichever is newer; trades taken from the activity log are marked <span class="tag">LIVE</span> until the history catches up. If a trade you just closed is missing, wait a little and press ⟳. Times are shown in your computer's time.</p>
+  <img src="img/calendar.png" alt="Trading calendar coloured by points won or lost each day">
+</section>
+
+<section id="keys">
+  <h2>10. Keyboard shortcuts</h2>
+  <p>On a Mac, Alt is the <b>Option</b> key. They work after typing in Limen's own size, stop and target boxes. They do nothing while you are typing in one of Trade Nation's boxes (for example the market search): click the chart first.</p>
+  <table>
+    <tr><td><kbd>Alt + B</kbd></td><td>Buy at market</td></tr>
+    <tr><td><kbd>Alt + S</kbd></td><td>Sell at market</td></tr>
+    <tr><td><kbd>Alt + C</kbd></td><td>Close all positions on this market</td></tr>
+    <tr><td><kbd>Alt + P</kbd></td><td>Show the trade box</td></tr>
+    <tr><td><kbd>Alt + G</kbd></td><td>Show the guide</td></tr>
+    <tr><td><kbd>Esc</kbd></td><td>Close the top Limen window</td></tr>
+  </table>
+</section>
+
+<section id="live">
+  <h2>11. Live accounts</h2>
+  <p>Live trading is off until you turn on <b>Allow live account trading</b> in Settings and confirm the warning. That warning says live orders are real money and that Limen was tested on a practice account. After you allow it, a live chart sends on one click, the same as a demo chart: market orders, entry orders, chart clicks, closes, stops, and auto breakeven. While the switch is off, the chart still shows prices, positions, and the countdown, the status says <b>LIVE · BLOCKED</b>, and nothing is sent. When a chart can trade, the status label is hidden.</p>
+</section>
+
+<section id="help">
+  <h2>12. If something looks wrong</h2>
+  <dl>
+    <dt>"Live accounts are blocked…"</dt><dd>Allow live account trading is off. Turn it on in Settings if you mean to send orders on this account. See <a href="#live">live accounts</a>.</dd>
+    <dt>"Size … is above the cap"</dt><dd>Raise Size cap in Settings, or lower the size.</dd>
+    <dt>"Half of … is below this market's minimum"</dt><dd>The size box and the market card show Trade Nation's own minimum. Limen does not invent a smaller one. If half of the position is below that minimum, Limen asks before closing the whole position (or the closest size that still leaves a legal remainder).</dd>
+    <dt>"…too close to the current market price"</dt><dd>Trade Nation needs a wider stop, target or trailing distance. Use more points.</dd>
+    <dt>"Not in profit yet…"</dt><dd>Breakeven only works once a trade is in profit.</dd>
+    <dt>No prices, or the status says M4T · VIEW ONLY or NO BROKER</dt><dd>Limen cannot send orders on that chart (Made for Trading, or a page with no order connection). Buy and Sell stay off. On a Trade Nation practice chart, reload the platform and open the chart again.</dd>
+    <dt>"Chart session expired"</dt><dd>That is Trade Nation's chart: open the chart again from the platform instead of reloading it.</dd>
+    <dt>A window has gone off screen</dt><dd>Settings, <b>Reset window positions</b>.</dd>
+  </dl>
+  <p>Limen keeps the last 200 orders and Trade Nation's answers in the browser. Settings shows the most recent ones with their timings.</p>
+</section>
+
+<footer class="foot">Limen v1.5.0 · personal tool for Trade Nation web charts · not made by or connected to Trade Nation</footer>
+</main>
+</div>
+</body>
+</html>

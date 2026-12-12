@@ -1,0 +1,5 @@
+# Default owner for review requests.
+# GitHub requests a review from this owner only when branch protection
+# requires a review from code owners. The file itself does not change
+# branch protection.
+* @EnzoPython3

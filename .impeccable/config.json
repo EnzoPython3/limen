@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-11-30T12:15:01.702Z",
+        "reason": "Claude: docs site deliberately matches the extension's existing font stack (extension/src/limen.css uses Inter, Segoe UI), so the docs look like the tool"
+      }
+    ]
+  }
+}

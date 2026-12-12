@@ -1,0 +1,26 @@
+{
+  "name": "limen",
+  "version": "1.5.0",
+  "private": true,
+  "description": "Chart trading toolbar for Trade Nation web charts (Chrome and Edge extension)",
+  "license": "Apache-2.0",
+  "author": "Enzo Snyman (https://github.com/EnzoPython3)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EnzoPython3/limen.git"
+  },
+  "bugs": {
+    "url": "https://github.com/EnzoPython3/limen/issues"
+  },
+  "homepage": "https://github.com/EnzoPython3/limen#readme",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "lint": "node scripts/check-syntax.mjs"
+  },
+  "devDependencies": {
+    "vitest": "^3.2.4"
+  }
+}
