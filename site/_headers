@@ -1,0 +1,17 @@
+# Cloudflare Pages and Netlify compatible. Place in the publish root (site/).
+# HTML is left on the host default (revalidated) so doc edits go live at once.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+
+/img/*
+  Cache-Control: public, max-age=604800
+
+/video/*
+  Cache-Control: public, max-age=604800
+
+/*.zip
+  Cache-Control: public, max-age=86400
+  Content-Type: application/zip

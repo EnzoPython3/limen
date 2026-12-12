@@ -21,7 +21,7 @@ h1{font-size:34px;line-height:1.2;margin:8px 0 14px;letter-spacing:-.5px}
 h2{font-size:24px;margin:0 0 12px}
 h3{font-size:17px;margin:22px 0 8px;color:var(--ice)}
 p,li,dd{max-width:72ch}
-img{display:block;max-width:100%;margin:18px 0;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 40px #0008}
+img{display:block;max-width:100%;height:auto;margin:18px 0;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 40px #0008}
 code,kbd{font:600 14px ui-monospace,Menlo,Consolas,monospace;padding:1px 6px;border-radius:5px;background:#1f262b;border:1px solid var(--line)}
 table{border-collapse:collapse;width:100%;max-width:760px;margin:12px 0}
 td{padding:9px 12px;border-bottom:1px solid #232b30;vertical-align:top}
