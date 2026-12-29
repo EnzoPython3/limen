@@ -27,14 +27,22 @@
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="https://limenhq.org"><span class="mark"><img src="img/limen-symbol.png" alt="Limen" width="32" height="32"></span><span><b>LIMEN</b><small>AD LIMEN · v1.5.2</small></span></a>
-  <a class="download" href="limen-1.5.2.zip" download>Download v1.5.2</a>
+  <a class="brand" href="https://limenhq.org"><span class="mark"><img src="img/limen-symbol.png" alt="Limen" width="32" height="32"></span><span><b>Limen</b><small>Documentation</small></span></a>
+  <div class="top-right">
+    <div class="search-wrap">
+      <input type="search" id="doc-search" placeholder="Search documentation…" aria-label="Search documentation">
+      <kbd>⌘K</kbd>
+    </div>
+    <a class="download-btn" href="limen-1.7.5.zip" download>Download v1.7.5</a>
+    <a class="site-link" href="https://limenhq.org" target="_blank">Website ↗</a>
+    <button type="button" class="theme-btn" id="theme-btn" title="Toggle light / dark">☀</button>
+  </div>
 </header>
+<div id="search-results" class="search-results" hidden></div>
 
 <div class="layout">
 <nav class="side">
   <a href="#start">Start here</a>
-  <a href="#video">Watch: what's new in 1.4</a>
   <a href="#install">1. Install</a>
   <a href="#safety">2. Safety and settings</a>
   <a href="#toolbar">3. The toolbar</a>
@@ -51,23 +59,19 @@
 
 <main>
 <section id="start" class="hero">
-  <h1>Trade from the chart, fast, in points.</h1>
-  <p>Limen (Latin for "threshold", the level you trade at) is a toolbar for Trade Nation's web chart. One click buys or sells. Your positions and orders sit in one small box you can drag anywhere. Stops, targets and orders are lines on the chart that you drag to change. Profit and loss is shown in <b>points</b>, not money.</p>
-  <img src="img/overview.png" width="1500" height="857" alt="Limen toolbar across the top of a Trade Nation chart, with the trade box open">
-  <p class="note">Every feature on this page was tested on a Trade Nation practice account between 30 November and 2 December 2026. Each action took about a quarter of a second to reach Trade Nation and come back.</p>
+  <h1>Trade on the chart, fast.</h1>
+  <p>Limen (Latin for "threshold", the level you trade at) is chart trading software for discretionary traders, exclusively for Trade Nation's web charts. One click buys or sells. Your positions and orders sit in one small box you can drag anywhere. Stops, targets and orders are lines on the chart that you drag to change. Profit and loss is shown in <b>points</b>, not money.</p>
+  <img src="img/overview.png?v=2" style="width:100%;height:auto" alt="Limen toolbar across the top of a Trade Nation chart, with the trade box open">
+  <p class="note"><b>Important.</b> Limen is independent software. It is not affiliated with, endorsed by, or connected to Trade Nation. Trade Nation is not responsible for Limen. We are not responsible for how you use it. Limen is in active development; mistakes can occur. Please report issues so we can fix them. Test thoroughly on a practice account before you use it on a live account. On a live chart, orders are real money.</p>
+  <p class="note">Version 1.7.5. Features on this page were tested on a Trade Nation practice account. Each action took about a quarter of a second to reach Trade Nation and come back.</p>
 </section>
 
-<section id="video">
-  <h2>Watch: what's new in 1.4</h2>
-  <p>A 90 second walkthrough on a practice account, with a voice and captions: buying, stacked trades with the average, the official day levels and closing from the chart.</p>
-  <video controls preload="metadata" src="video/limen-1.4-walkthrough.mp4" style="width:100%;border-radius:10px"></video>
-</section>
 
 <section id="install">
   <h2>1. Install</h2>
   <p>Limen works in Google Chrome and Microsoft Edge on a computer.</p>
   <ol>
-    <li><a href="limen-1.5.2.zip" download>Download Limen</a> and unzip it. You get a folder called <code>extension</code>. Put it somewhere it can stay, for example your Documents folder. Do not delete it later: the browser runs Limen from this folder.</li>
+    <li><a href="limen-1.7.5.zip" download>Download Limen</a> and unzip it. You get a folder called <code>extension</code>. Put it somewhere it can stay, for example your Documents folder. Do not delete it later: the browser runs Limen from this folder.</li>
     <li>In Chrome, type <code>chrome://extensions</code> in the address bar. In Edge, type <code>edge://extensions</code>.</li>
     <li>Switch on <b>Developer mode</b> (top right in Chrome, left side in Edge).</li>
     <li>Click <b>Load unpacked</b> and choose the <code>extension</code> folder.</li>
@@ -82,8 +86,8 @@
   <dl>
     <dt>Live trading</dt><dd>On by default, with no switch to turn on. A live chart sends on one click, the same as a demo chart, and the status says <b>LIVE</b>. <b>Live orders are real money, and Limen was tested on a practice account.</b> The size cap, the double-click guard, and the connection and view-only checks still apply.</dd>
     <dt>Size cap</dt><dd>In Settings (<b>⚙</b> on the right of the toolbar): the biggest size one order may have. A typo like 50 instead of 5 is refused.</dd>
-    <dt>Candle countdown</dt><dd>In Settings: shows or hides the countdown to the candle close.</dd>
-    <dt>Day levels from</dt><dd>In Settings: <b>Official exchange</b> (the default) or <b>Trade Nation chart</b>. See <a href="#levels">day levels</a>.</dd>
+    <dt>Candle countdown</dt><dd>The countdown in the toolbar always stays. In Settings → Chart you can hide the one next to the candle.</dd>
+    <dt>Day levels from</dt><dd>In Settings: <b>Futures</b> (the default) or <b>Trade Nation chart</b>. See <a href="#levels">day levels</a>.</dd>
     <dt>Light mode</dt><dd>In Settings, or the ☀ / ☾ button on the toolbar: switches the toolbar and windows between light and dark.</dd>
   </dl>
   <p>Your size, stop and target stay as you left them when you reload the chart, and each market keeps its own.</p>
@@ -91,7 +95,7 @@
 
 <section id="toolbar">
   <h2>3. The toolbar</h2>
-  <img src="img/toolbar.png" width="1500" height="58" alt="The Limen toolbar">
+  <img src="img/toolbar.png?v=2" style="width:100%;height:auto" alt="The Limen toolbar">
   <table>
     <tr><td>Market</td><td>The market on the chart. Click it for the spread and details.</td></tr>
     <tr><td>Size</td><td>Money per point, for example 4 means 4 per point.</td></tr>
@@ -122,8 +126,10 @@
 
 <section id="box">
   <h2>5. The trade box</h2>
-  <img src="img/tradebox.png" width="414" height="448" alt="The trade box with two stacked trades and the Total row">
+  <img src="img/tradebox.png?v=2" style="width:100%;max-width:480px;height:auto" alt="The trade box with two stacked trades and the Total row">
   <p><b>One market per window.</b> The box shows only the trades on the chart's market (its name is in the header). A line underneath tells you how many trades are open on other markets. Tick <b>All markets</b> to see them too, greyed out. Each chart window works on its own, so you can have Germany 40 and UK 100 side by side.</p>
+  <p><b>Compact</b> makes the box smaller and hides All markets, Close winners and Close losers. The total stays on top so you can see the size of the open position at a glance.</p>
+  <p><b>Lock</b> (the padlock on a position) keeps that trade open when you open the other side. The new trade hedges instead of closing it. Useful when you want to hold an overnight short and still go long.</p>
   <p>Drag it by its title bar to anywhere on the screen. <b>−</b> folds it up, <b>Compact</b> makes it narrower. The top row has its own Sell and Buy buttons.</p>
   <p>Each position shows its direction and size, entry price, <b>profit or loss in points</b>, and its stop and target. The buttons on the right:</p>
   <table>
@@ -134,18 +140,22 @@
     <tr><td><b>×</b></td><td>Close the position.</td></tr>
   </table>
   <p><b>Stacked trades:</b> with two or more trades on the market, a <b>Total</b> row shows the full size, the average entry (weighted by size), the points from that average and the money.</p>
+  <p><b>Compact</b> mode hides the quick buttons and close winners/losers for a cleaner view. <b>Lock</b> a position so a new opposite order hedges instead of closing it.</p>
   <p>At the bottom: <b>BE all</b> (breakeven on every position in profit on this market), <b>New order</b>, <b>Close winners</b> and <b>Close losers</b> (only the trades in profit, or at a loss, on this market), and <b>Close all Germany 40</b> (every trade on this market). With <b>All markets</b> ticked, <b>Close every market</b> closes everything. Each one asks first and tells you how many trades it will close.</p>
   <p>Small tags next to a position: <span class="tag">TS</span> trailing stop, <span class="tag">BE auto</span> auto breakeven is watching it, <span class="tag ok">BE ✓</span> auto breakeven has moved the stop.</p>
 </section>
 
 <section id="lines">
   <h2>6. Lines on the chart</h2>
-  <img src="img/lines.png" width="700" height="262" alt="Entry, stop and target lines on the chart">
+  <img src="img/lines.png?v=2" style="width:100%;height:auto" alt="Entry, stop and target lines on the chart">
   <p>Each position draws its entry, stop (<b>SL</b>, or <b>TS</b> when trailing) and target (<b>TP</b>). Working orders draw an order line.</p>
   <ul>
     <li><b>Drag</b> the ⇕ tag of a stop, target or order line to move it. The new price is sent when you let go, and the box updates straight away.</li>
     <li><b>No stop or target yet?</b> The entry line shows <b>+ SL</b> and <b>+ TP</b> next to its label. Drag one up or down to where you want it and let go.</li>
-    <li>Under the current price, a small <b>countdown</b> shows the time left in the candle.</li>
+    <li>Under the current price, a small <b>countdown</b> shows the time left in the candle. You can hide it in Settings → Chart. The toolbar countdown always stays.</li>
+    <li>Drag a stop or target on the chart to move it. The label shows the price and the points. Click <b>×</b> on a line to remove it.</li>
+    <li>When a position is in profit, a <b>BE</b> button appears on its entry line. Click it to move the stop to entry.</li>
+    <li>Hold <b>Shift</b> (buy) or <b>Ctrl</b> (sell) and move over the chart to see a preview line with SL and TP before you click.</li>
     <li>The label shows the points and money you would lose or make at that line.</li>
     <li>Dragging an order line moves its stop and target with it, keeping the same distances.</li>
     <li><b>×</b> on an entry tag closes that trade from the chart. It asks first.</li>
@@ -155,8 +165,8 @@
   <h3 id="levels">Day levels</h3>
   <p><b>Levels</b> on the toolbar shows or hides three lines: previous close, day high and day low.</p>
   <ul>
-    <li><b>Prev close · official</b> is the exchange's official close, the same number TFC showed (taken from CNBC, with Yahoo as a backup). For the DAX that is the 17:30 Xetra close. It stays until the next day's open. Hover over the tag to see where it came from and when it was checked.</li>
-    <li><b>Day high · cash</b> and <b>Day low · cash</b> count only the exchange's opening hours (DAX 09:00 to 17:30 German time, FTSE 08:00 to 16:30 UK time, US indices 09:30 to 16:00 New York time). Before the open they are hidden.</li>
+    <li><b>Prev close · official</b> is the exchange's official close, taken from CNBC, with Yahoo as a backup. For the DAX that is the 17:30 Xetra close. It stays until the next day's open. Hover over the tag to see where it came from and when it was checked.</li>
+    <li><b>Day high · cash</b> and <b>Day low · cash</b> count only the exchange's opening hours (DAX 09:00 to 17:30 Central European Time (CET), FTSE 08:00 to 16:30 UK time, US indices 09:30 to 16:00 New York time). Before the open they are hidden.</li>
     <li>This works for Germany 40, UK 100, Wall Street 30, US 500, US Tech 100 and South Africa 40. Gold, silver and US crude get the official close too; their high and low stay Trade Nation's own, as they trade nearly all day. US crude's close is used only when its contract month matches Trade Nation's.</li>
     <li>Currency pairs and other markets keep Trade Nation's own levels. For currency pairs that is already the standard 17:00 New York close.</li>
     <li>If the official close cannot be fetched, no line is drawn and the <b>Levels</b> button gets an amber underline. Limen never quietly swaps in a different number.</li>
@@ -246,11 +256,54 @@
 </section>
 
 <footer class="foot">
-  <p>Limen v1.5.2 · <a href="https://limenhq.org">limenhq.org</a> · <a href="https://github.com/EnzoPython3/limen">GitHub</a></p>
+  <p>Limen v1.7.5 · <a href="https://limenhq.org">limenhq.org</a> · <a href="https://github.com/EnzoPython3/limen">GitHub</a></p>
   <p>Released under the <a href="https://github.com/EnzoPython3/limen/blob/main/LICENSE">Apache License 2.0</a>.</p>
   <p>The Limen name and the Limen logo are trademarks of Enzo Snyman (https://enzosnyman.com) and Bennie Wel (The Desk, https://benniewel.org/), and are not covered by the Apache License 2.0. Not affiliated with or endorsed by Trade Nation.</p>
 </footer>
 </main>
 </div>
+
+<script>
+(function () {
+  const root = document.documentElement;
+  const btn = document.getElementById("theme-btn");
+  const saved = localStorage.getItem("limen-docs-theme");
+  if (saved === "light") { root.classList.add("light"); btn.textContent = "☾"; }
+  btn.addEventListener("click", () => {
+    const light = root.classList.toggle("light");
+    btn.textContent = light ? "☾" : "☀";
+    localStorage.setItem("limen-docs-theme", light ? "light" : "dark");
+  });
+
+  const input = document.getElementById("doc-search");
+  const results = document.getElementById("search-results");
+  const sections = [...document.querySelectorAll("main h2, main h3, main p, main li, main dt, main dd")];
+  function search(q) {
+    q = q.trim().toLowerCase();
+    if (!q) { results.hidden = true; results.innerHTML = ""; return; }
+    const hits = [];
+    for (const el of sections) {
+      const t = el.textContent || "";
+      if (t.toLowerCase().includes(q)) {
+        const id = el.id || el.closest("section")?.id || "";
+        hits.push({ text: t.slice(0, 120), id });
+        if (hits.length >= 8) break;
+      }
+    }
+    if (!hits.length) { results.innerHTML = "<p>No matches</p>"; results.hidden = false; return; }
+    results.innerHTML = hits.map(h => `<a href="#${h.id}">${h.text}</a>`).join("");
+    results.hidden = false;
+  }
+  input.addEventListener("input", () => search(input.value));
+  document.addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key === "k") { e.preventDefault(); input.focus(); }
+    if (e.key === "Escape") { results.hidden = true; input.blur(); }
+  });
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".search-wrap") && !e.target.closest(".search-results")) results.hidden = true;
+  });
+})();
+</script>
+
 </body>
 </html>

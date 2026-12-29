@@ -208,8 +208,8 @@
     return ready ? { stx, qf } : null;
   }
 
-  // ---- Official levels (v1.4) ----------------------------------------------
-  // The previous close is the exchange's official close (CNBC, as TFC uses;
+  // ---- Official levels ----------------------------------------------
+  // The previous close is the exchange's official close (CNBC;
   // Yahoo as fallback), fetched by the background worker and passed in by the
   // toolbar. Day high and low are the cash session's, from 1-minute candles.
   const official = {};
@@ -466,7 +466,7 @@
   function openMarket(o) {
     return requoteRetry(() => openMarketOnce(o));
   }
-  async function openMarketOnce({ side, stake, stopPoints, limitPoints, trail, sendStake, marketId }) {
+  async function openMarketOnce({ side, stake, stopPoints, limitPoints, trail, sendStake, marketId, hedge }) {
     const size = S.parseSize(stake);
     if (size == null) throw new Error(`Size must be above zero. ${S.sizeAdvice()}`);
     const m = page.market();
@@ -497,6 +497,7 @@
       trailPoints: trail ? Number(stopPoints) : 0,
       userAgent: page.userAgent(),
       key: q.EncryptedMessage,
+      hedge: !!hedge,
     });
     const result = await page.call("RequestTrade", args);
     dbg("sent", { method: "RequestTrade", side, stake: order.stake, price, stopPoints, limitPoints });
