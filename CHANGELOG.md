@@ -26,7 +26,7 @@ Florian's update to the tool and the docs, live on `https://limenhq.org` as `lim
 - New logo and icons (`limen-256.png` and `limen-symbol.png` added). The "AD LIMEN" tagline is no longer shown next to the brand.
 - The trade box title "Trade box" is removed, and the entry order label reads "ORDER".
 - Stop and target labels on the chart show the price and the points only.
-- Compact mode hides All markets, Close winners and Close losers.
+- Compact mode hides the quick buttons, the footer, Close winners and Close losers.
 - Restyled Buy and Sell buttons, toggles, switches and light mode, with a new green for buy and profit.
 - Lines, Levels and Trail buttons turn orange when on.
 - Comments that named TFC now describe the source without it.
