@@ -1,6 +1,6 @@
 // Limen background worker: fetches the official previous close for the chart's
 // index. Content scripts cannot call other sites, so the toolbar asks here.
-// CNBC first (TFC's own source), Yahoo when CNBC has no value.
+// CNBC first, Yahoo when CNBC has no value.
 importScripts("core/levels.js", "core/debuglog.js");
 
 async function workerLog(event, data) {

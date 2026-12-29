@@ -1,6 +1,6 @@
 # Limen
 
-Limen is a [Chrome](https://www.google.com/chrome/) and [Edge](https://www.microsoft.com/edge) extension (Manifest V3) that adds a trading toolbar to [Trade Nation](https://www.tradenation.com/) web charts. Version **1.5.2**.
+Limen is a [Chrome](https://www.google.com/chrome/) and [Edge](https://www.microsoft.com/edge) extension (Manifest V3) that adds a trading toolbar to [Trade Nation](https://www.tradenation.com/) web charts. Version **1.7.5**.
 
 You click Buy or Sell on the chart, drag stops and targets, and read profit and loss in **points**. It started as a personal tool and is being prepared for open-source release. Contributors are welcome [on request](#contributing). It is not a broker, not a signal service, and not financial advice.
 
@@ -43,7 +43,7 @@ The in-chart guide (`extension/src/content.js`) and the longer user guide (`site
 
 ## Supported brokers and platforms
 
-| Surface | Where it loads | What works in v1.5.2 |
+| Surface | Where it loads | What works in v1.7.5 |
 | --- | --- | --- |
 | Trade Nation practice / demo | `demochart.tradenation.com` (any host whose name matches `/demo/i`) | Trading is allowed, one click. The status label is hidden. This is the only mode the end-to-end run covered. |
 | Trade Nation live | `chart.tradenation.com`, `chart-cfd.tradenation.com` | The toolbar loads and can show prices and positions. A live chart sends on one click, the same as a demo chart, and the status says `LIVE`. Live orders are real money and Limen was tested on a practice account. The size cap, double-click guard, connection check and view-only check still apply. |
@@ -71,7 +71,7 @@ Either way, keep the folder where it is. The browser runs Limen from that path.
 
 ### Option A: from the release zip
 
-1. Get `site/limen-1.5.2.zip` from this repository. The docs page at <https://docs.limenhq.org> (`site/index.html`) also links to it.
+1. Get `site/limen-1.7.5.zip` from this repository. The docs page at <https://docs.limenhq.org> (`site/index.html`) also links to it.
 2. Unzip it. You get a folder called `extension`. Put it somewhere it can stay, for example your Documents folder.
 3. Load that folder as described below.
 
@@ -112,10 +112,10 @@ To pick up a new version: replace the folder contents (or `git pull` in a clone)
 
 ## Version control and releases
 
-- The version lives in two places and they must agree: `extension/manifest.json` and `package.json` (plus the root version fields in `package-lock.json`). Both say **1.5.2** today.
+- The version lives in two places and they must agree: `extension/manifest.json` and `package.json` (plus the root version fields in `package-lock.json`). Both say **1.7.5** today.
 - [CHANGELOG.md](CHANGELOG.md) follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [semantic versioning](https://semver.org/).
-- There are **no git tags and no GitHub releases yet.** The changelog dates come from commit dates.
-- The release zips in `site/` (for example `site/limen-1.5.2.zip`) are checked in. `.gitignore` ignores other zips.
+- Releases are tagged (v1.5.0, v1.5.1, v1.5.2 and v1.7.5) and published as GitHub releases. The changelog dates come from commit dates.
+- The release zips in `site/` (for example `site/limen-1.7.5.zip`) are checked in. `.gitignore` ignores other zips.
 - Proposed release process:
   1. Bump the version in `extension/manifest.json`, `package.json`, and `package-lock.json`.
   2. Move the Unreleased changelog lines under a new version heading with its date.

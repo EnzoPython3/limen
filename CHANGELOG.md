@@ -6,6 +6,36 @@ Versions prior to 1.5.0 were developed privately before the public release.
 
 ## [Unreleased]
 
+## [1.7.5] - 2026-12-13
+
+Florian's update to the tool and the docs, live on `https://limenhq.org` as `limen-1.7.5.zip` (files dated 13 December 2026) and recorded here on 29 December 2026. `extension/` matches that zip, except `extension/README.md`, whose version label now says 1.7.5 (the copy inside the zip still says 1.5.2).
+
+### Added
+
+- Settings is split into four tabs: Trading, Chart, Appearance and Tools.
+- Chart settings: **Countdown on chart** (hide the countdown next to the candle; the toolbar countdown always stays), **Candle numbers** (number each candle from the market open, with a **Market open time** setting), **Hide chart grid** and **Market watermark**.
+- A **BE** button on the entry line of a position that is in profit, which moves the stop to entry.
+- A **x** button on each order line on the chart, to cancel that order.
+- A lock button on each position in the trade box. A locked position stays open when a new order on the other side is sent, and the new order hedges instead of closing it.
+- A hover preview: holding Shift (buy) or Ctrl (sell) over the chart shows the entry line with its SL and TP before the click.
+- The entry order window takes the stop and target in points as well as prices.
+- The trade box header shows the total size next to the total points.
+
+### Changed
+
+- New logo and icons (`limen-256.png` and `limen-symbol.png` added). The "AD LIMEN" tagline is no longer shown next to the brand.
+- The trade box title "Trade box" is removed, and the entry order label reads "ORDER".
+- Stop and target labels on the chart show the price and the points only.
+- Compact mode hides All markets, Close winners and Close losers.
+- Restyled Buy and Sell buttons, toggles, switches and light mode, with a new green for buy and profit.
+- Lines, Levels and Trail buttons turn orange when on.
+- Comments that named TFC now describe the source without it.
+
+### Docs
+
+- `site/` (the docs site for `https://docs.limenhq.org`) now holds Florian's updated docs: search, a light and dark switch, a link to the website, newer screenshots, and notes on Compact, Lock, the BE button and the hover preview. The version labels say 1.7.5 and the download links point to `site/limen-1.7.5.zip`.
+- `landing/` holds the `https://limenhq.org` landing page as it is live, with the version label set to 1.7.5.
+
 ## [1.5.2] - 2026-12-12
 
 ### Changed

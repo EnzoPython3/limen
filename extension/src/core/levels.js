@@ -1,6 +1,6 @@
 // Limen core: official day levels. Pure functions, no DOM, no network.
 // Which index each TN market follows, its cash session, and how to read the
-// official previous close from CNBC (what TFC uses) and Yahoo (fallback).
+// official previous close from CNBC and Yahoo (fallback).
 (function (root) {
   "use strict";
 
